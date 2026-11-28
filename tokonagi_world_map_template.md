@@ -76,7 +76,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 29 | 28 | 2 | - | - | - | - | - | - |  |
 | 30 | 29 | 50 | - | - | - | - | 3 | - |  |
 | 31 | 30 | 14 | - | - | - | - | - | - |  |
-| 32 | 31 | 18 | - | - | - | - | - | memory:25 |  |
+| 32 | 31 | 18 | plusstamina | 1 | - | - | - | - |  |
 | 33 | 32 | 8 | speedlimit | 40 | - | - | - | - |  |
 | 34 | 33 | 22 | - | - | - | - | - | - |  |
 | 35 | 34 | 55 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer | 3 | - |  |
@@ -101,7 +101,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 54 | 53 | 3 | - | - | - | - | - | - |  |
 | 55 | 54 | 75 | - | - | - | - | 3 | - |  |
 | 56 | 55 | 34 | - | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer, hypermemories, avantgarde, opia, rei, somioncernullset, suhouteni | - | - |  |
-| 57 | 56 | 28 | - | - | - | - | - | memory:30 |  |
+| 57 | 56 | 28 | plusstamina | 1 | - | - | - | - |  |
 | 58 | 57 | 44 | - | - | - | - | - | - |  |
 | 59 | 58 | 59 | - | - | - | - | - | - |  |
 | 60 | 59 | 80 | - | - | - | - | 3 | - |  |

@@ -37,6 +37,14 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.5` — 2026-11-29
+- **Tokonagi (`▓`) Fullscreen 4:3 BGA, Exact Video/Audio Sync, Beat-Locked Shader Timeline & DJC Red Notes Restoration**:
+  - **Aspect-Fill 4:3 iPad BGA (`bga_fullscreen` at `0x1121ed8` -> Cave A)**: Stretches BGA container bounds using `16:9` cover scaling so `1920x1440` (`4:3`) and ultrawide screens fill cleanly with zero black letterbox bars.
+  - **Symmetric BGA Sync Hook (`bga_sync` at `0x0d54cac` -> Cave D, `.bss` `0x1bfe608`)**: Removes the native `+2.0f` overshoot jump, monitors `|video_time - target_time| >= 0.25s` symmetrically with a `0.75s` seek cooldown, and seeks directly to the exact target timestamp `s8`.
+  - **Synced Re-encoded BGA (`video_1080.mp4` / `video_720.mp4`)**: +67ms alignment (`tpad=start_duration=0.067`), `start_time=0.000000`, `30fps`, `0.5s` (`-g 15`) IDR keyframes, `CRF 22/23`, `+faststart`.
+  - **Beat-Locked Shader Timeline (`171 BPM`)**: Re-aligned all `deinos_glitch` & `deinos_chromatic` segments to exact beat/chart drops and lowered climax CA to `1.35` (`s8`) for sky note legibility.
+  - **DJC (`tokonagi/2.aff`, FTR 11.2) Designant Red Traces**: Preserved `designant` token on `[arctap(...)]` trace arcs in [fix_charts.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/fix_charts.py) and restored all 433 red traces/arctaps from original DJC chart source.
+
 ### `v1.10.4` — 2026-11-29
 - **Tokonagi (`▓`) Anomaly, Chapter 1 World Map (`chapter1_tokonagi`), Pack/Copyright/BG Fixes, `search_artist` Origin Tags, 34-Song Audio Mastering & 2 Jacket Enhancements**:
   - **Native Client `patch_tokonagi_anomaly` ([patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
