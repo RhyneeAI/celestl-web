@@ -37,6 +37,31 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.4` — 2026-11-29
+- **Tokonagi (`▓`) Anomaly, Chapter 1 World Map (`chapter1_tokonagi`), Pack/Copyright/BG Fixes, `search_artist` Origin Tags, 34-Song Audio Mastering & 2 Jacket Enhancements**:
+  - **Native Client `patch_tokonagi_anomaly` ([patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
+    - Added 4 ARM64 code caves (`0xde8c40`, `0x4f2e00`, `0x780f28`, `0x4e5e80`) + `.bss` flags (`0x1bfe600`, `0x1bfe604`, expanded `PT_LOAD[3]` `p_memsz` to `0x1bfe610`) enabling:
+      - Auto-triggering the opening cutscene (`video.mp4` + `video_audio.ogg`) and `SpecialSceneVideoChallenge` difficulty selector immediately after claiming `tokonagi` (`world_song`) in World Mode.
+      - Re-triggering the anomaly from `SongSelect` (`22.0s` selector delay) and loading in-game Video BGA (`video_1080.mp4` / `video_720.mp4` at exact `0.0s` sync) with **any partner whose skill is locked/sealed** (`is_skill_sealed != 0`).
+      - Native whole-screen post-processing shader timeline (`deinos_glitch` + `deinos_chromatic`, 19 keyframes `23859..144800 ms`).
+  - **World Mode Map & Tokonagi Assets**:
+    - Added `ArcaeaServerFork/database/map/chapter1_tokonagi.json` (`70` steps, `1,680` total capture, Step 69 all 9 AF charts at FTR `2`, Step 70 `world_song: tokonagi`), marked `tokonagi` `world_unlock: true`, synced `video.mp4`, `video_audio.ogg`, `video_720.mp4`, and `video_1080.mp4` via `additional_files` & `SongFileCache`.
+  - **Waydroid Login Fix (`execute_import_v1_10_3.py` & live/local DB)**:
+    - Removed orphaned `purchase_item` rows referencing nonexistent `anima` purchase (`501|-2: 'Purchase anima does not exist.'`).
+  - **Pack, Copyright & Background Fixes ([execute_v1_10_4_fixes.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_v1_10_4_fixes.py))**:
+    - Moved `996`, `ark`, and `distortedheavens` from `phigros` → `single` (cleared `© Pigeon Games`).
+    - Moved `rebellion` (*CHUNITHM* original) from `paraboot` → `single` (`© SEGA`).
+    - Moved `lonelydeparture`, `walpurugisnachT`, `zenithalize`, and `nyarlathotepsdreamland` from `single` → `lanota` (`© Noxy Games Inc.`).
+    - Fixed `synthesis_ext` `source_copyright` from `© lowiro` → `© tn-shi`.
+    - Moved `thecoloroftaintedsorrow` → `d4dj` (`©bushiroad ©DONUTS Co. Ltd.`), `emma` → `taiko` (`© Bandai Namco Entertainment Inc.`), and `unravelling` → `deemo` (`© Rayark Inc.`).
+    - Updated `cirnomede` (*Beloved Tomboyish Girl (Mede's Frenchcore Remix)*) background to `touhou_conflict` / `touhou_light`.
+  - **Origin Game Enrichment (`search_artist`)**:
+    - Enriched `search_artist` (`en`, `ja`, `ko`) across `270` songs in `songlist` with verified origin game/series keywords (*Arcaea*, *CHUNITHM*, *maimai*, *O.N.G.E.K.I.*, *WACCA*, *SOUND VOLTEX*, *beatmania IIDX*, *jubeat*, *Phigros*, *Rotaeno*, *Taiko no Tatsujin*, *KALPA*, *Paradigm: Reboot*, *D4DJ*, *DEEMO*, *DEEMO II*, *Cytus*, *CYTUS II*, *Lanota*, *Project SEKAI*, *Geometry Dash*, *TAKUMI³*, *Orzmic*, *vivid/stasis*, *Milthm*, *Rizline*, *Liminality*, *Touhou Project*, *Blue Archive*, *Arknights*, *Honkai: Star Rail*, *Love Live*, *BanG Dream!*, *Hololive*, *BMS/BOF*, etc.).
+  - **34-Song Zero-Latency Audio Mastering & 2 Jacket Enhancements**:
+    - Boosted RMS loudness cleanly with zero-latency limiting across all 34 requested songs (lifting `ki` / *Inori* to `-8.8 dB` and `odin` to `-8.6 dB` boss level, quiet tracks like `hibiki` `-17.3 -> -9.9 dB`, `ljusastjarnan` `-17.6 -> -10.1 dB`, `nevergonnagiveyouup` `-16.3 -> -10.0 dB`, `ethersecond` `-15.3 -> -9.3 dB`) and regenerated smooth `curve=hsin` `preview.ogg` files.
+    - Regenerated canonical 4-size RGB JPEG jackets (`768/512/384/256`) for `selenadia` (Swin2SR x2 `512->1024` from RGBA cover) and `superreactorx` (`860px` Lanczos).
+  - Passed `celest-audit --fix` (**8/8 `[PASSED]`**) and rebuilt & signed `arcelest_1.10.4_release.apk` (`2004.39 MB`, `500` server songs / `1,684` charts / `720` rated).
+
 ### `v1.10.3` — 2026-11-28
 - **8 Collaboration Packs, First-Debut Song Reorganization, 6 Jacket Enhancements, `lostrequiem` Merge & Batch 9 `500`-Song Completion**:
   - **Added 8 Collaboration Packs (`33` Packs total including `base`)**:
