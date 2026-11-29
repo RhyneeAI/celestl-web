@@ -37,6 +37,11 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.7` — 2026-11-29
+- **Remove `sakutorei` (*Sakuyahime*), Update `rei` & `mirrorparticledispersion` Metadata/Charts**:
+  - **Removed Song (`sakutorei` / *Sakuyahime*)**: Deleted song directory `database/songs/sakutorei/`, removed songlist entry, removed `unlocks` rules (`ratingClass` 0–2), and cleaned `chapter1_tokonagi.json` Step 67 (`restrict_ids`).
+  - **Chart & Metadata Updates (`rei` & `mirrorparticledispersion`)**: Included visual chart fixes (`rei/3.aff`, `mirrorparticledispersion/3.aff`), preserved `rei` updated title (`靈`) and anomaly `track` (`"tempestissimo"`), and bumped `date` / `difficulties[3].date` (`1795911100`) for automatic client cache refresh.
+
 ### `v1.10.6` — 2026-11-29
 - **Tokonagi (`▓`) 1920x1440 (`4:3`) Zero-B-Frame BGA, Freeze-Proof Playback/Resume Sync & FTR `date` Cache Refresh**:
   - **Standard `4:3` `1920x1440` BGA (`video_1080.mp4` / `video_720.mp4`)**: Re-encoded `video_1080.mp4` at `1920x1440` (`4:3`) and `video_720.mp4` at `960x720` (`4:3`) using center crop (`flags=lanczos`), `+67ms` `tpad` alignment, `-bf 0` (zero B-frames so `pts == dts == 0.000000`), `30fps`, `0.5s` (`-g 15`) IDR keyframes, and `+faststart`.

@@ -112,6 +112,6 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 65 | 64 | 85 | randomsong | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara, rendajoceky, armageddon, symphonyop1chaos | 3 | - |  |
 | 66 | 65 | 90 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara | 3 | - |  |
 | 67 | 66 | 95 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara | 3 | - |  |
-| 68 | 67 | 1 | - | - | song_id | sakutorei, rei, hate, millionpp, finorza, calamitytempest, apocalypserebellion, rinka, suhouteni | 2,3,4 | - |  |
+| 68 | 67 | 1 | - | - | song_id | rei, hate, millionpp, finorza, calamitytempest, apocalypserebellion, rinka, suhouteni | 2,3,4 | - |  |
 | 69 | 68 | 1 | - | - | song_id | hivemindrmx, ifirmx, ignotusafterburn, lfdyrmx, mismal, overdead, redandblueandgreen, singularityvvvip, unknownrmx | 2 | - | All 9 April Fools charts |
 | 70 | 69 | 0 | - | - | - | - | - | `world_song:tokonagi` | Finish → auto-trigger unlock scene `tokonagi` |
