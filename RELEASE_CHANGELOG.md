@@ -37,6 +37,13 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.9` — 2026-11-29
+- **Tokonagi (`▓`) Pre-`isPlaying` BGA Sync/Hide Hook & `DeinosLayer` Designant ArcTap Fix**:
+  - **Every-Frame BGA Gate & Drift Sync (`bga_sync` at `0x0D54B78` -> `CaveE` `0x0780B40` + `CaveF` `0x0A46D20`)**: Moved `bga_sync` hook earlier to `0x0D54B78` (before vanilla `0x0D54B88 -> 0x0D54BEC` bypassed `0x0D54CAC` whenever `vp->isPlaying() != 0`), hides `VideoPlayer` (`setVisible(false)`) and keeps it paused at `0.0s` while pre-chart/pre-audio (`LogicChart+0x2d == 0`, `LogicChart+0x2e == 0`, or `s9 < 0.0f`), reveals and starts playback when triggered, and runs `|vp->getPosition() - s8| >= 0.25s` drift correction with `1.0s` cooldown every active frame.
+  - **`DeinosLayer` Designant ArcTap Alpha Fixes (`CaveF` `0x0A46D20`)**:
+    - Hooked `DeinosLayer::onEnter` (`0x152D564`) where vanilla explicitly zeroed `[0x1bda8a0]` (`g_designantArcTapAlpha = 0.0f`) while setting `[0x1bdac40] = 1.0f` — now sets `1.0f` when `g_tokonagiActive != 0`.
+    - Hooked `DeinosLayer::update` (`0x0D7E104`) to skip zeroing `[0x1bda8a0]` / `[0x1bdac40]` when `g_tokonagiActive != 0`, preserving `arctap designant` visibility on `tokonagi/2.aff`.
+
 ### `v1.10.8` — 2026-11-29
 - **Tokonagi (`▓`) Trigger-Locked BGA Sync (`CaveE` at `0x0780B40`) & `side: 4` Designant ArcTap Visibility Fix**:
   - **Audio-Trigger-Locked BGA Playback (`bga_sync` at `0x0D54CAC` -> `CaveE` `0x0780B40..0x0780C80`)**: Moved `bga_sync` out of full `CaveD` into `CaveE`, gated playback strictly on `LogicChart+0x2d != 0` (`isChartRunning`) and `LogicChart+0x2e != 0` (`isAudioTriggered`) plus `s9 >= 0.0f` so BGA stays paused and rewound to `0.0s` while `GameScene` loads and during pre-audio count-in, seeks immediately on start if `s8 >= 0.15s`, and compares actual `VideoPlayer::getPosition()` against target `s8` with `0.25s` drift threshold and `1.0s` seek cooldown.
