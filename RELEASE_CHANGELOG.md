@@ -37,6 +37,19 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.10` — 2026-11-29
+- **Global `arctap(..., designant)` Rednote Unlock (Patch 46), Tokonagi Reff 1 Glitch+Chromatic & AFF Test 3 (Overlap Notes)**:
+  - **Global Designant Rednote Unlock (`Patch 46`)**: Removed `Designant`/`Tokonagi`-only gating from `g_designantArcTapAlpha` (`0x1BDA8A0`) and `ArcTapMesh::update` so `arctap(..., designant)` renders across all songs and sides (`0..4`):
+    - `0x0AC5C90` (`ArcTapMesh::update`): replaced `ldr s8, [x8, #0x8a0]` with `fmov s8, #1.0` (`0x1E2E1008`).
+    - `0x152D564` (`DeinosLayer::onEnter`): `fmov s0, #1.0` (`0x1E2E1000`) instead of `0.0f` / Tokonagi-only branch.
+    - `0x0D7E104` (`DeinosLayer::update`): `b 0x0D7E15C; nop` to never zero out `[0x1BDA8A0]`/`[0x1BDAC40]`.
+    - `0x0F98468` (`DesignantLayer::onEnter`): `NOP` (`movi d8, #0` removed).
+    - `0x19A8A68` (`DesignantLayer::update`): `b 0x19A8C7C; nop` to skip hardcoded Designant timeline alpha fade unconditionally.
+  - **Tokonagi (`▓`) Reff 1 Entry Combined Glitch + Chromatic Medium Effect**: Added simultaneous `deinos_glitch.fsh` (`shader_id = 1`) glitch + chromatic medium segment `(51930, 53333, 1250, 1250, 900, 1)` at Beat `148..152` (followed by chromatic pulse `(53333, 63158, 700, 700, 0, 4)`), and bumped `tokonagi` `date` in `songlist` + `SongFileCache` so clients invalidate stale pre-Rednote cached `2.aff`.
+  - **AFF Test 3: Overlap Notes (`tests/test_03_aff_syntax.py` & `CHART_FIX_DOCUMENTATION.md`)**:
+    - Implemented `check_chart_overlaps` checking spatial `(t, x, y)` duplicate `arctap` notes (while preserving legitimate same-`t` multi-`(x, y)` sky doubles) and exact `(t, lane)` overlapping floor taps/holds (deduplicating tap+tap, keeping hold on tap+hold, keeping longest on hold+hold, and warning on taps/holds inside active holds).
+    - Skips overlaps inside `timinggroup(noinput){...}` and verified with dedicated unit tests (`ArcaeaServerFork/tests/test_overlap_notes_unit.py`) plus repo-wide `celest-audit --fix`.
+
 ### `v1.10.9` — 2026-11-29
 - **Tokonagi (`▓`) Pre-`isPlaying` BGA Sync/Hide Hook & `DeinosLayer` Designant ArcTap Fix**:
   - **Every-Frame BGA Gate & Drift Sync (`bga_sync` at `0x0D54B78` -> `CaveE` `0x0780B40` + `CaveF` `0x0A46D20`)**: Moved `bga_sync` hook earlier to `0x0D54B78` (before vanilla `0x0D54B88 -> 0x0D54BEC` bypassed `0x0D54CAC` whenever `vp->isPlaying() != 0`), hides `VideoPlayer` (`setVisible(false)`) and keeps it paused at `0.0s` while pre-chart/pre-audio (`LogicChart+0x2d == 0`, `LogicChart+0x2e == 0`, or `s9 < 0.0f`), reveals and starts playback when triggered, and runs `|vp->getPosition() - s8| >= 0.25s` drift correction with `1.0s` cooldown every active frame.
