@@ -37,6 +37,13 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.8` — 2026-11-29
+- **Tokonagi (`▓`) Trigger-Locked BGA Sync (`CaveE` at `0x0780B40`) & `side: 4` Designant ArcTap Visibility Fix**:
+  - **Audio-Trigger-Locked BGA Playback (`bga_sync` at `0x0D54CAC` -> `CaveE` `0x0780B40..0x0780C80`)**: Moved `bga_sync` out of full `CaveD` into `CaveE`, gated playback strictly on `LogicChart+0x2d != 0` (`isChartRunning`) and `LogicChart+0x2e != 0` (`isAudioTriggered`) plus `s9 >= 0.0f` so BGA stays paused and rewound to `0.0s` while `GameScene` loads and during pre-audio count-in, seeks immediately on start if `s8 >= 0.15s`, and compares actual `VideoPlayer::getPosition()` against target `s8` with `0.25s` drift threshold and `1.0s` seek cooldown.
+  - **`side: 4` Designant ArcTap Visibility Fix (`0x0F98468` & `designant_update_guard` at `0x19A8A68` -> `CaveD`)**:
+    - Replaced `movi d8, #0` at `DesignantLayer::onEnter` (`0x0F98468`) with `NOP` so `ArcTapMesh` (`[0x1bda8a0]`) and `ArcNode` (`[0x1bdac40]`) designant alpha globals initialize to `1.0f` for all song sides (`0..4`) instead of `0.0f` on `"side": 4`.
+    - Hooked `DesignantLayer::update` (`0x19A8A68`) with `designant_update_guard` in `CaveD` to skip `designant` song's hardcoded timestamp fade (`78000..190000ms`) whenever `side >= 4` or `g_tokonagiActive != 0`, restoring `arctap designant` rendering on `tokonagi/2.aff` (FTR).
+
 ### `v1.10.7` — 2026-11-29
 - **Remove `sakutorei` (*Sakuyahime*), Update `rei` & `mirrorparticledispersion` Metadata/Charts**:
   - **Removed Song (`sakutorei` / *Sakuyahime*)**: Deleted song directory `database/songs/sakutorei/`, removed songlist entry, removed `unlocks` rules (`ratingClass` 0–2), and cleaned `chapter1_tokonagi.json` Step 67 (`restrict_ids`).
