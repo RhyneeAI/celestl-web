@@ -37,6 +37,13 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.6` — 2026-11-29
+- **Tokonagi (`▓`) 1920x1440 (`4:3`) Zero-B-Frame BGA, Freeze-Proof Playback/Resume Sync & FTR `date` Cache Refresh**:
+  - **Standard `4:3` `1920x1440` BGA (`video_1080.mp4` / `video_720.mp4`)**: Re-encoded `video_1080.mp4` at `1920x1440` (`4:3`) and `video_720.mp4` at `960x720` (`4:3`) using center crop (`flags=lanczos`), `+67ms` `tpad` alignment, `-bf 0` (zero B-frames so `pts == dts == 0.000000`), `30fps`, `0.5s` (`-g 15`) IDR keyframes, and `+faststart`.
+  - **4:3 Aspect-Fill Scaling (`bga_fullscreen` at `0x1121ed8` -> Cave A)**: Updated target aspect ratio constant to `4/3` (`0x3FAAAAAB`) so native `4:3` tablets/Waydroid fill cleanly without letterboxing and widescreen screens vertical-cover smoothly.
+  - **Freeze-Proof BGA Sync (`bga_sync` at `0x0d54cac` -> Cave D)**: Fixed `v1.10.5` early start at `-3.0s` (`fcmp s9, #0.0; b.lt 0x0d54d28`) and frozen playback loop (replaced bare `b 0x0d54d24` which left `g_videoPaused == 1` on Android with `blr x8` `seekTo(s8)` followed immediately by `b 0x0d54cc4` `VideoPlayer::resume/startVideo`).
+  - **Forced Client Cache Refresh (`tokonagi` in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist))**: Bumped top-level `date` and `difficulties[2..3].date` (`1795909950`) so existing clients automatically re-download `2.aff` (with 433 `designant` red traces/arctaps) and the `1920x1440` BGA.
+
 ### `v1.10.5` — 2026-11-29
 - **Tokonagi (`▓`) Fullscreen 4:3 BGA, Exact Video/Audio Sync, Beat-Locked Shader Timeline & DJC Red Notes Restoration**:
   - **Aspect-Fill 4:3 iPad BGA (`bga_fullscreen` at `0x1121ed8` -> Cave A)**: Stretches BGA container bounds using `16:9` cover scaling so `1920x1440` (`4:3`) and ultrawide screens fill cleanly with zero black letterbox bars.
