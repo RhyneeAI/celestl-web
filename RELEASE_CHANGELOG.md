@@ -37,6 +37,15 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.20` — 2026-12-03
+- **Chart Constant Rebalance, Rinka Placeholder Reset & Fractured Skies Side Update**:
+  - Updated constants and `ratingPlus` flags in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) & server `chart` table (both local & live VPS with `recalculate_ratings.py`):
+    - `tokonagi` BYD (`ratingClass: 3`): `12.8 -> 12.7`.
+    - `nyarlathotepsdreamland` Dream (`ratingClass: 2`): `11.3 -> 11.4`.
+    - Replaced `rinka` `1.aff`, `2.aff`, `3.aff` with minimal valid placeholder `.aff` files while preserving level labels (`9`, `11`, `12`) and clearing server constants (`constant: 0` $\to$ `-10` in `chart`, updated `recalculate_ratings.py` so explicit `0` never falls back to `rating * 10`), keeping `0.aff` (`7.5`) intact.
+    - Raised constants by `+0.1` (capped at `12.9`, applying `ratingPlus` threshold rules) for all Lv.11–12 charts on tracks exceeding 6 minutes (`>360s`): `lirile` FTR (`11.5 -> 11.6`), `arcaeamashup` BYD (`12.1 -> 12.2`), `lostrequiem` FTR (`12.6 -> 12.7` `12+`, BYD capped `12.9`), `angledust` FTR (`11.7 -> 11.8` `11+`), `fallensymphony` BYD (`12.4 -> 12.5`), `kousokusoryushi` FTR/BYD (`11.5 -> 11.6`, `12.5 -> 12.6`), `millionpp` FTR (`11.1 -> 11.2`, BYD capped `12.9`), `alterstrife` FTR (`11.5 -> 11.6`), and `zirnitra` FTR (`11.7 -> 11.8` `11+`).
+  - Changed `flay` (`Fractured Skies`) `side: 1 -> 4` (Lephon Dark) while keeping `bg: "rotaeno_conflict"` and removing `bg_inverse`.
+
 ### `v1.10.19` — 2026-12-03
 - **Patch 48 Polish Fix: Song Select Cell Corner & Results Diamond Byte Offsets + Register Fix**:
   - Fixed `Cave_SongCell` (`0x0098D884`) string overwrite offset `0x26 -> 0x25` (`'2'` in 42-byte `img/songselect/1080/song_cell_corner_2.png` $\to$ `song_cell_corner_d.png`).
