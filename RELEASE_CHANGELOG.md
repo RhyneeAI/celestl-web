@@ -37,6 +37,45 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.19` — 2026-12-03
+- **Patch 48 Polish Fix: Song Select Cell Corner & Results Diamond Byte Offsets + Register Fix**:
+  - Fixed `Cave_SongCell` (`0x0098D884`) string overwrite offset `0x26 -> 0x25` (`'2'` in 42-byte `img/songselect/1080/song_cell_corner_2.png` $\to$ `song_cell_corner_d.png`).
+  - Fixed `Cave_Results` (`0x0098DB94`) `DifficultyInfo*` register `x20 -> x21` (`[x21, #0x128]`, since `x20` holds `Result*`) and string overwrite offsets `0x1f..0x21 -> 0x20..0x22` (`"ftr"` in 39-byte `layouts/1080/results/max-recall-ftr.png` $\to$ `max-recall-drm.png`).
+
+### `v1.10.18` — 2026-12-02
+- **Patch 48 Polish: Complete Dream UI Palette Across Song Select, Gameplay HUD & Results Screen**:
+  - Added `_apply_patch48_dream_ui_polish` in [patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py) using 5 alignment-NOP code caves (`Cave_SongCell` @ `0x0098D884`, `Cave_Results` @ `0x0098DB94`, `Cave_Helper` `is_x24_dream` @ `0x0181C7D4`, `Cave_Outline` @ `0x0181C64C`, `Cave_Cutoff` @ `0x0122BAC8`) across 9 ARM64 hook sites:
+    - **Song Select cell corner (`0x008F95FC`)**: swaps `song_cell_corner_2.png` $\to$ `song_cell_corner_d.png` (`[sp+0x10]` heap string byte `0x26`: `'2' -> 'd'`) when difficulty `2` has `ratingClassAlias == 2`.
+    - **Gameplay HUD (`0x00F279A8` & `0x00F27B9C`)**: changes `"Dream 11"` text outline from `#52184D` to Dream deep indigo `#342B7A` and swaps SSO `[x29, #-0xe0]` `cutoff_dia_2.png` $\to$ `cutoff_dia_d.png`.
+    - **Results screen diamond (6 call sites: `0x00AC429C`, `0x0125761C`, `0x012CB68C`, `0x012DA728`, `0x013502F8`, `0x016F16A8`)**: swaps `max-recall-ftr.png` $\to$ `max-recall-drm.png` (`[buf+0x1f..0x21]`: `"ftr" -> "drm"`) via shared tail-jump thunk.
+  - Added `_generate_dream_ui_polish_assets` (merged into `dream_assets`) to generate and bundle `assets/img/songselect/1080/song_cell_corner_d.png` (`167x105`), `assets/img/cutoff_dia_d.png` & `assets/layouts/ingame/cutoff_dia_d.png` (`226x49`), and `assets/layouts/1080/results/max-recall-drm.png` (`391x110`), keeping non-Dream Future songs untouched.
+
+### `v1.10.17` — 2026-12-02
+- **Patch 48: Custom `Dream` Difficulty Alias (`ratingClass: 2`, `ratingClassAlias: 2` / `"legacyftr": "dream"`) & Tokonagi Chapter 1 World Map Update**:
+  - Migrated `hopeisthething` (`9+`, `9.7`) and `ificanstoponeheart` (`10`, `10.1`) from `4.aff` (`ratingClass: 4`) to `2.aff` (`ratingClass: 2`), and configured `nyarlathotepsdreamland` (`11`, `11.3`) with `"legacyftr": "dream"` and `"ratingClassAlias": 2` across `songlist`, `unlocks`, local SQLite, and live VPS (`139.190.96.194`) via `sqlite3.backup()` + in-place `best_score`/`recent30`/`user_save` migration and `recalculate_ratings.py`.
+  - Added `patch_dream_difficulty` in [patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py) using 7 pure-`.text` caves (`0x0780EB4`, `0x0780B14`, `0x0A46C08`, `0x0A46DE8`, `0x122A8D4`, `0x0780FB4`, `0x0780C38`) for `getDisplayName` (`"Dream"`), `getShortTag` (`"[DRM]"`), `getColor` (`#463AA0`), and zero-realloc `'2' -> 'd'` button texture path swaps at `[buf + 0x2C]`.
+  - Added `_generate_dream_selector_assets` (precomputed on `z_meta` prior to `ZipInfo` repackaging) to deterministically render and bundle all 4 `assets/layouts/1080/songselect/difficulty_selector_d*.png` assets (`218x124` RGBA) using vanilla selectors and `L2-Semibold.ttf`.
+  - Updated [chapter1_tokonagi.json](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/map/chapter1_tokonagi.json) from `tokonagi_world_map_template.md` (`All Songs` BYD restrictions on positions `0,4,9,14,19,24,29,39,44,49,54,59`, `+1` stamina tiles at positions `31`/`56`, Kurumi & Yue BYD/ETR pool at pos `62` with `fragment:150`, and unrestricted-diff boss pool at pos `67`), synced to live VPS, and restarted `celest-arcaea-server`.
+  - Documented Patch 47 & Patch 48 in [APK_PATCH_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/APK_PATCH_DOCUMENTATION.md) and rebuilt `arcelest_1.10.17_release.apk`.
+
+### `v1.10.16` — 2026-12-02
+- **Patch 47 Polish: Subtle Gameplay Vignette & Deep Final Outro (`deinos_vignette.fsh` + `TIMELINE`)**:
+  - Widened vignette ramp in `assets/img/deinos_vignette.fsh` to `smoothstep(0.55, 1.65, r)` linear falloff (`max 0.90`) to remove any noticeable oval/circle border.
+  - Lowered gameplay vignette intensity `s10` to subtle `4..9` milli-units (`0..8070`, `24211..28467`, `72981..73684`, `98245..99298`) while keeping a deep `10..26` vignette only during the final outro (`144561..152000`).
+  - Rebuilt `arcelest_1.10.16_release.apk`.
+
+### `v1.10.15` — 2026-12-02
+- **Patch 47 Polish: Soft Elliptical Vignette (`assets/img/deinos_vignette.fsh`)**:
+  - Replaced vanilla pixel-radius hard circular spotlight (`distance - iResolution.y * radius`) in `deinos_vignette.fsh` with a smooth aspect-adaptive elliptical vignette (`smoothstep(0.35, 1.45, length((v_texCoord - 0.5) * 2.0))`, quadratic falloff, capped at `0.88` corner darkness) so Tokonagi vignette segments frame the viewport softly without a sharp circular mask.
+  - Rebuilt `arcelest_1.10.15_release.apk`.
+
+### `v1.10.14` — 2026-12-02
+- **Patch 47: Tokonagi 4 Anomaly Shaders + BGA2-Aligned Timeline & Permanent HUD Wipe**:
+  - Upgraded `DeinosFirstPlay::update` shader timeline hook (`0x0D54D34` -> `Cave G` `0x0780A3C`, `Cave H1` `0x0A46D7C`, `Cave H2` `0x14EF128`, all in `.text`) to drive 28 BGA-aligned 20B segments (`Cave D` `0x04E5E80..0x04E6278`, derived from `tokonagi_bga2_raw.mp4` @ `-1766.7ms` offset) using verified `0x0F669FC` shader IDs (`1=deinos_glitch`, `2=deinos_glitch_focus`, `3=deinos_vignette`, `4=deinos_chromatic`).
+  - Patched GLSL shaders during APK bundling: `assets/img/deinos_vignette.fsh` (`clamp(..., 0.0, 1.0)`) and `assets/img/deinos_glitch_focus.fsh` (`params.w` directional chromatic aberration + `params.x` crimson surge).
+  - Added `u_progress` (`glitch_image_in.fsh`) HUD glitch omen (`0.10f` at `29433..29825ms`), blackout stop wipe sweep (`0.30f -> -0.15f` at `98245..99649ms`), and permanent Score/Gauge/Pause HUD hide (`-1.0f >= 99649ms`), branching back to `0x0D54EEC` (skipping `movi d10, #0`).
+  - Rebuilt `arcelest_1.10.14_release.apk`.
+
 ### `v1.10.13` — 2026-12-02
 - **Patch 46 Complete: Global `AffParser` Retention for `arc(..., designant)` Redarcs & Rednotes**:
   - Root-caused missing `designant` Redarcs and Rednotes in `tokonagi` (`2.aff`) and non-`designant` songs via runtime tracing (`parseArc` -> `LogicChart::loadChart` -> `createRenderNotes` -> `RenderArc::init`): `AffParser` unconditionally destroyed parsed `AstArc(traceType == 2)` nodes at parse time unless `allowDesignant` (`0x19AA7B0`, checking `song_id == "designant"`) was set.
