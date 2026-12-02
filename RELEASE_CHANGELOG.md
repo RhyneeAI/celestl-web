@@ -37,6 +37,27 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v1.10.13` — 2026-12-02
+- **Patch 46 Complete: Global `AffParser` Retention for `arc(..., designant)` Redarcs & Rednotes**:
+  - Root-caused missing `designant` Redarcs and Rednotes in `tokonagi` (`2.aff`) and non-`designant` songs via runtime tracing (`parseArc` -> `LogicChart::loadChart` -> `createRenderNotes` -> `RenderArc::init`): `AffParser` unconditionally destroyed parsed `AstArc(traceType == 2)` nodes at parse time unless `allowDesignant` (`0x19AA7B0`, checking `song_id == "designant"`) was set.
+  - Added two unconditional parser retention branches in [patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py) alongside the existing `Patch 46` alpha overrides:
+    - `0x118BBB0` (root `AffParser` statement loop): `b #0x118BBC8` replacing `cbnz w21, #0x118BBC8` so `AstArc(traceType == 2)` is retained instead of calling `~AstArc()`.
+    - `0x145BC28` (`timinggroup` `AffParser` statement loop): `b #0x145B69C` replacing `cbnz w8, #0x145B69C` so `AstArc(traceType == 2)` inside `timinggroup(...)` blocks is retained across all songs/sides (`0..4`).
+  - Rebuilt `arcelest_1.10.13_release.apk`.
+
+### `v1.10.12` — 2026-12-02
+- **Tokonagi (`▓`) Songlist `date` Cache Refresh & VPS Sync**:
+  - Bumped `tokonagi` top-level `date` and `difficulties[2..3].date` in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) (`1795936220` → `1796195806`), synced to VPS `celest-arcaea-server` container, and rebuilt `arcelest_1.10.12_release.apk` so cached clients invalidate stale pre-`designant` `tokonagi/2.aff` files and re-download the `433`-trace `designant` chart.
+
+### `v1.10.11` — 2026-12-02
+- **Patch 46 Complete: Global Designant Rednote (`0x1BDA8A0`) & Redarc (`0x1BDAC40`) Unlock**:
+  - Added global Redarc (`traceType == 2`) alpha unlock (`g_designantArcAlpha` at `0x1BDAC40`) alongside Rednote (`g_designantArcTapAlpha` at `0x1BDA8A0`) in [patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py) so all `arc(..., designant)` red arcs and `arc(..., designant)[arctap(t)]` red sky notes render across all songs and sides (`0..4`) regardless of partner skill sealing:
+    - `0x14F2504` (`ArcMesh::init`): `fmov s0, #1.0` (`0x1E2E1000`) replacing `ldr s0, [x8, #0xc40]` (initial Redarc alpha `125` instead of `0`).
+    - `0x1515D14` (`ArcRenderer::update`): `fmov s0, #1.0` (`0x1E2E1000`) replacing `ldr s0, [x9, #0xc40]` (per-frame Redarc segment alpha `225` instead of `0`).
+    - `0x0B8A428` (`Designant::getArcAlpha`): `fmov s0, #1.0` (`0x1E2E1000`) replacing `ldr s0, [x8, #0xc40]`.
+    - `0x0F98468` (`DesignantLayer::onEnter`): `fmov s8, #1.0` (`0x1E2E1008`) instead of `NOP` so `side == 0` (`0x0F983C8: b 0xF98468`) no longer leaves `s8` uninitialized when writing `[0x1BDA8A0]`/`[0x1BDAC40]`.
+    - Kept `0x0AC5C90` (`ArcTapMesh::update`, `fmov s8, #1.0`), `0x19A8A68` (`DesignantLayer::update`, `b 0x19A8C7C; nop`), `0x152D564` (`DeinosLayer::onEnter`, `fmov s0, #1.0`), and `0x0D7E104` (`DeinosLayer::update`, `b 0x0D7E15C; nop`); removed dead `Cave D`/`Cave F` stubs and duplicate Reff 1 CA shadow segment.
+
 ### `v1.10.10` — 2026-11-29
 - **Global `arctap(..., designant)` Rednote Unlock (Patch 46), Tokonagi Reff 1 Glitch+Chromatic & AFF Test 3 (Overlap Notes)**:
   - **Global Designant Rednote Unlock (`Patch 46`)**: Removed `Designant`/`Tokonagi`-only gating from `g_designantArcTapAlpha` (`0x1BDA8A0`) and `ArcTapMesh::update` so `arctap(..., designant)` renders across all songs and sides (`0..4`):
