@@ -37,6 +37,37 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.1.3` — 2026-12-04
+- **Patch 40b Custom Partner Display Names & Sheila PNG Canvas Crop Optimization**:
+  - Added **Patch 40b** (`_patch_partner_names` @ `0x01C0A000`) in `ArcaeaServerFork/tools/patch_arcaea.py`, hooking `Character::getLocalizedName` (`0x00ECB078`) and `Character::getName` (`0x0141B60C`) fallback branches (`w0 > 101`) to return **`Aru`** (`102`), **`Kalpa`** (`103`), **`Miell`** (`104`), and **`Sheila`** (`105`) instead of empty string `""` at `0x5877D3` (verified for IDs `102..106` across both getters via Unicorn ARM64 emulation).
+  - Updated `generate_partner_assets()` scaling in `patch_arcaea.py` so cropped partner silhouettes fill the `1800×1800` (`assets/char/1080/<id>.png`, `min(1760/h, 1780/w)`) and `895×873` (`assets/char/<id>_mp.png`, `min(800/h, 840/w)`) canvases tightly instead of leaving excessive empty top/side margins on **Sheila** (`105.png`).
+  - Rebuilt patched client APK `arcelest_2.1.3_release.apk` (`moe.cel.arc`).
+
+### `v2.1.2` — 2026-12-04
+- **Fix `paraboot` Download Permission Error, Pack Names & `Immaculate` Artist Metadata**:
+  - Fixed `0600` (`-rw-------`) file permissions on `cyberneticvampire/base.ogg` and `observatory/base.ogg` (`paraboot` / *Paradigm: Reboot* pack) both locally and on VPS `139.190.96.194` (`chmod 644`), resolving Nginx `X-Accel-Redirect` `(13: Permission denied)` (`An error occurred downloading the song`).
+  - Renamed pack titles in [packlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/packlist): `taiko` $\to$ `"Taiko no Tatsujin"`, `liminality` $\to$ `"Liminality"`.
+  - Updated `immaculate` in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) with `artist: "ぺのれり"` and synchronized `search_artist` (`"ぺのれり"`, `"penoreri"`).
+
+### `v2.1.1` — 2026-12-04
+- **Background Contrast Refinement (`thecoloroftaintedsorrow`)**:
+  - Recolored and darkened the top-center diamond crest in [thecoloroftaintedsorrow.jpg](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/thecoloroftaintedsorrow/thecoloroftaintedsorrow.jpg) (`1920x1440` RGB) from bright salmon-pink to deep cool midnight-slate (`#1E1C2E`–`#524A6C`, preserving the lace/dot texture and crimson border) so pink/red right arcs and blue left arcs remain clearly legible.
+
+### `v2.1.0` — 2026-12-04
+- **Batch 10 Song Import, Existing Multi-Diff Merges & Practice Mod Client Bundle (`2.1`)**:
+  - Added and executed [execute_import_batch10.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch10.py) per [identifikasi_chart_batch10.md](file:///home/luhung/Documents/project/Celestl/identifikasi_chart_batch10.md):
+    - **28 new songs** (`527` total songs in `songlist`):
+      - `lanota` (`+3`): `ascensiontoheaven` (`FTR 12.0` `Dream`), `immaculate` (`Dream` FTR `10.8` + `Inscribed` BYD `12.1`, `exoplanetarymirage`, `audioOverride` + `jacketOverride`), `picasso` (`FTR 11.2`).
+      - `phigros` (`+3`): `fracturedangel` (`FTR 10.9` + `BYD 10.5`, `finale_light`/`finale_conflict`, `audioOverride`), `igallta` (`ETR 11.2`), `nonmelodicragez` (`BYD 10.6` gimmick).
+      - `milthm` (`+1`): `fragmentofmemories` (`FTR 10.3` `Dream`).
+      - `kalpa` (`+1`): `theangelsmessage` (`FTR 11.3`, custom `theangelsmessage.jpg` `1920x1440` RGB).
+      - `takumi3` (`+1`): `traxxendenza` (`FTR 11.4`).
+      - `paraboot` (`+1`): `xenolith` (`FTR 9.9`).
+      - `vstasis` (`+1`): `wewanttorun` (`FTR 10.9`).
+      - `single` (`+17`): `marenolfinal` (`Arthas` `FTR 9.7` `Dream` + `LightPlay` `BYD 10.5` with `max=miss`/`miss=max` $\to$ `noinput`, `anglex/y` $\times 10$, `color=3` $\to$ `,designant`, `bg: tokonagi`, `track: tempestissimo`, `audioOverride`), `whatisviyelladreaming`, `9876734123`, `determination`, `forsakentale`, `hollow`, `mutation`, `viyellasdestiny`, `viyellasnightmare`, `viyellasscream`, `firebird`, `christmasnante`, `meme` (`BYD 8.9`), `skibiditoilettakeover`, `hardcoresyndrome`, `codeleviathan` (`BYD 11.5`), and `slimeincident` (`BYD 11.4`).
+    - **4 merges into existing songs** (skipping exact server duplicates `n1d.ethersecond` and `Kiitsusha.ViyellasMalice`): `viyellasmalice` (`+FTR 10.7`, `track: "arcana"`), `ultimateforce` (`+BYD 11.4`, `AudioOffset:42` aligned to server `base.ogg`), `dangeroooous` (`+ETR 10.8`, `audioOverride: true`), and `superemulator` (`+BYD 11.1`, `chartDesigner: ""`, `audioOverride: true`).
+  - Swin2SR x4 upscaled `11` sub-520px jackets, audio-boosted `8` quiet tracks with peak limiter, generated `15–25s` `preview.ogg` clips, verified all charts via `celest-audit --fix` (`[PASSED]`, `754` rated charts, `Theoretical Max B50: 14.310`, `0` missing BGs), and bumped release build from `v2.0.0` (Practice Mod client) to `arcelest_2.1.0_release.apk`.
+
 ### `v1.10.20` — 2026-12-03
 - **Chart Constant Rebalance, Rinka Placeholder Reset & Fractured Skies Side Update**:
   - Updated constants and `ratingPlus` flags in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) & server `chart` table (both local & live VPS with `recalculate_ratings.py`):

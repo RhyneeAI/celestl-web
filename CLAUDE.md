@@ -1206,7 +1206,7 @@ lalu profile dengan 4 play sungguhan menampilkan best play Extradimensional **13
 
 ## Mandatory Pre-Build Chart & Asset Integrity Workflow
 
-Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_1.10.20_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
+Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.1.3_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
 
 0. **Mandatory App Release Version Bump Rule**:
    - **Every change to `songs/`** (charts `.aff`, audio `.ogg`/`.wav`, jackets, backgrounds), **metadata** (`songlist`, `unlocks`, `packlist`), **and especially `lib` / APK patching** (`libcocos2dcpp.so`, `patch_arcaea.py`, manifest/resources) **MUST bump the app release version (`arcelest_<MAJOR.MINOR.PATCH>_release.apk`)**.
@@ -1251,10 +1251,10 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
 
    # Rebuild APK (always bump release version on songs/metadata/lib changes):
    cd /home/luhung/Documents/project/Celestl
-   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_1.10.20_release.apk
+   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.1.3_release.apk
 
    # Install without incremental error:
-   adb install -r --no-incremental arcelest_1.10.20_release.apk
+   adb install -r --no-incremental arcelest_2.1.3_release.apk
    ```
 
 ---
@@ -1266,6 +1266,6 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
 - **Progress Snapshot (Focused Scope: M1 & M2)**:
   - **Phase 0 (Pre-Implementation Audit)**: `[x]` Done (`libfmodProvider.so` `PT_NOTE`/`0x58578` `.bss`, `MusicTimer::update` `0x11C47F4` + `0x0E57E30`, `OnlineUser::parseEnabledFeatures` `0x0D4681C`, `score/song` & `DB ERROR` refs, SDK check `javac`/`d8` absent).
   - **Milestone 1 (`M1`)**: `[x]` Done (`M1.1`–`M1.5`) — Shared `PracticeState`/`UIState` (`0x01BFE700..`), `libfmodProvider.so` bridge + `mainBGMGroup` capture + DSP delay scaling, `FMOD_DSP_TYPE_PITCHSHIFT` cascade, `MusicTimer` scaling, and native Cocos2d-x 8-button `PauseLayer` bar + HUD badge verified in Waydroid (`arcelest_2.0.0_release.apk`).
-  - **Milestone 2 (`M2`)**: `[ ]` Next — Backend `celest_admin` feature + `/score/song`/World RBAC guard, `OnlineUser` client sync, `sessionAssisted` latch, and Result/local DB block for non-admin practice plays.
+  - **Milestone 2 (`M2`)**: `[~]` Implemented (`M2.1`–`M2.4`) — Backend `celest_admin` + `enforce_practice_admin` RBAC (`403 NoAccess`), `OnlineUser` client sync (`0x00D46964`/`0x017794CC`/`0x01967F5C`), `sessionAssisted` latch (`SPD 1.00x*`), `X-Celest-Practice: 1` header injection, `UPLOAD: OFF/ON` admin-only toggle, and all 8 `ResultScene` local DB/online submit guards verified via Flask tests, Unicorn ARM64, and Waydroid (`arcelest_2.0.0_release.apk`); live VPS `Beef` toggle test awaits deploying `M2.1`–`M2.2` image.
   - **Milestone 3–4 (`M3` Autoplay & `M4` `v2.0.0` Release)**: `[ ]` Deferred until M1 & M2 pass Waydroid verification.
 
