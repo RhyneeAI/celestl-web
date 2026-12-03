@@ -1256,3 +1256,16 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
    # Install without incremental error:
    adb install -r --no-incremental arcelest_1.10.20_release.apk
    ```
+
+---
+
+## Active Roadmap & Progress — Practice Mod Client (`v2.0.0`)
+
+- **Target Release**: **`arcelest_2.0.0_release.apk`** (**`v2.0.0`** MAJOR version bump from current baseline `v1.10.20` for multi-library native hooks & RBAC).
+- **Full Specs & Rundown**: [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) | [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md)
+- **Progress Snapshot (Focused Scope: M1 & M2)**:
+  - **Phase 0 (Pre-Implementation Audit)**: `[x]` Done (`libfmodProvider.so` `PT_NOTE`/`0x58578` `.bss`, `MusicTimer::update` `0x11C47F4` + `0x0E57E30`, `OnlineUser::parseEnabledFeatures` `0x0D4681C`, `score/song` & `DB ERROR` refs, SDK check `javac`/`d8` absent).
+  - **Milestone 1 (`M1`)**: `[x]` Done (`M1.1`–`M1.5`) — Shared `PracticeState`/`UIState` (`0x01BFE700..`), `libfmodProvider.so` bridge + `mainBGMGroup` capture + DSP delay scaling, `FMOD_DSP_TYPE_PITCHSHIFT` cascade, `MusicTimer` scaling, and native Cocos2d-x 8-button `PauseLayer` bar + HUD badge verified in Waydroid (`arcelest_2.0.0_release.apk`).
+  - **Milestone 2 (`M2`)**: `[ ]` Next — Backend `celest_admin` feature + `/score/song`/World RBAC guard, `OnlineUser` client sync, `sessionAssisted` latch, and Result/local DB block for non-admin practice plays.
+  - **Milestone 3–4 (`M3` Autoplay & `M4` `v2.0.0` Release)**: `[ ]` Deferred until M1 & M2 pass Waydroid verification.
+

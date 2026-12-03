@@ -181,3 +181,16 @@ celest-server-start
 celest-server-stop
 ```
 
+---
+
+## 4. Active Development Progress — Practice Mod Client (`v2.0.0`)
+
+- **Target Release**: **`arcelest_2.0.0_release.apk`** (`v2.0.0` MAJOR bump from deployed baseline `v1.10.20`).
+- **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
+- **Current Milestone Status (Focused Scope: M1 & M2 First)**:
+  - **Phase 0 (Pre-Implementation Audit)**: `[x]` Done — Verified `libfmodProvider.so` ELF `PHDR[8]` (`PT_NOTE @ 0x238`) + RW `.bss` tail (`0x58578..0x5BFFF`), `MusicTimer::update` (`0x11C47F4` reading `0x0E57E30` monotonic wall-clock), `OnlineUser::parseEnabledFeatures` (`0x0D4681C`), `score/song` (`0x93E6A0`/`0xC4B6E4`), `saveResult`/`updateClearType` refs (`0x1A4CA40`/`0x13EECF8`), and host toolchain (`java` available; `javac`/`d8`/`android.jar` not installed).
+  - **Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync & Minimal UI Drawer)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP chain, `MusicTimer::update` scaling, native 8-button `PauseLayer` control bar & `SPD` HUD badge); verified in Waydroid (`arcelest_2.0.0_release.apk`).
+  - **Milestone 2 (`M2` — Admin RBAC, `sessionAssisted` Latch & Score/Local DB Guard)**: `[ ]` Next (M2.1–M2.5).
+  - **Milestone 3–4 (`M3` Autoplay Engine & `M4` `v2.0.0` Final Release)**: `[ ]` Deferred until M1 & M2 pass Waydroid + live VPS verification.
+
+
