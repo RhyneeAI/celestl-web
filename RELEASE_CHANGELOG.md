@@ -37,6 +37,13 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.3.9` — 2026-12-06
+- **Background Polish (`heptagramme`, `wewanttorun`, & `sdvx` Pack)**:
+  - Gently darkened the bright white central top diamond (`▽`, center at `x=959, y_tip=444`) in `ArcaeaServerFork/database/songs/heptagramme/heptagramme.jpg` using a warm rose-plum curve so the diamond contour stands out clearly against the portal glow.
+  - Updated `wewanttorun` in `ArcaeaServerFork/database/songs/songlist` from `aegleseeker_grey` to `"bg": "vivid_light"` and `"bg_inverse": "vivid_conflict"` (reusing `evenattheend/vivid_*.jpg`).
+  - Standardized all 12 generic/non-custom-BG songs in the `sdvx` (*SOUND VOLTEX*) pack in `songlist` to `sdvx_light` / `sdvx_conflict` matching each song's `side` (`side: 0` $\to$ `sdvx_light`/`sdvx_conflict`: `suddendeath`, `avalanx`, `flugel`, `guinevere`, `oniichanhitech`, `vvelcome`; `side: 1/4` $\to$ `sdvx_conflict`/`sdvx_light`: `apocalypseray`, `bayonex`, `calamitytempest`, `failnaught`, `outerheaven`, `xeroa`), while keeping all 11 song-specific custom BGs and 3 existing `sdvx_*` entries untouched.
+  - Bumped release build to **`arcelest_2.3.9_release.apk`**.
+
 ### `v2.3.8` — 2026-12-06
 - **Practice Mod `"C"` Trigger Visibility Matching `folder-jump-up` (`practice_mod.py`)**:
   - Fixed the Practice Mod `"C"` chevron button re-appearing on Pack Selection because `[SongSelectScene + 0x338]` remained `0` there.
