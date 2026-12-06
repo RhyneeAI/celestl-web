@@ -51,7 +51,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 4 | 3 | 0 | - | - | - | - | - | - |  |
 | 5 | 4 | 0 | - | - | - | - | 3 | - |  |
 | 6 | 5 | 1 | - | - | - | - | - | - |  |
-| 7 | 6 | 0 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom | - | - |  |
+| 7 | 6 | 0 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, hollow, codeleviathan, latentduality | - | - |  |
 | 8 | 7 | 1 | - | - | - | - | - | fragment:50 |  |
 | 9 | 8 | 1 | - | - | - | - | - | - |  |
 | 10 | 9 | 30 | - | - | - | - | 3 | - |  |
@@ -65,7 +65,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 18 | 17 | 2 | speedlimit | 35 | - | - | - | - |  |
 | 19 | 18 | 6 | - | - | - | - | - | - |  |
 | 20 | 19 | 40 | - | - | - | - | 3 | - |  |
-| 21 | 20 | 0 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara | - | - |  |
+| 21 | 20 | 0 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, hollow, codeleviathan, latentduality | - | - |  |
 | 22 | 21 | 1 | - | - | - | - | - | - |  |
 | 23 | 22 | 4 | - | - | - | - | - | - |  |
 | 24 | 23 | 0 | - | - | - | - | - | fragment:75 |  |
@@ -79,7 +79,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 32 | 31 | 18 | plusstamina | 1 | - | - | - | - |  |
 | 33 | 32 | 8 | speedlimit | 40 | - | - | - | - |  |
 | 34 | 33 | 22 | - | - | - | - | - | - |  |
-| 35 | 34 | 55 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer | 3 | - |  |
+| 35 | 34 | 55 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer, codeleviathan, latentduality | 3 | - |  |
 | 36 | 35 | 17 | - | - | - | - | - | - |  |
 | 37 | 36 | 2 | - | - | - | - | - | - |  |
 | 38 | 37 | 31 | - | - | - | - | - | - |  |
@@ -93,7 +93,7 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 46 | 45 | 31 | - | - | - | - | - | - |  |
 | 47 | 46 | 0 | - | - | - | - | - | - |  |
 | 48 | 47 | 41 | - | - | - | - | - | core:core_generic:1 |  |
-| 49 | 48 | 58 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer, hypermemories, avantgarde, opia, rei | - | - |  |
+| 49 | 48 | 58 | randomsong | - | song_id | amenohoakarinomikoto, odysseia, rabbitintheblackroom, xhronoxapsule, aegleseeker, synthesis_ext, parvorbital, amara, observatory, abyssalduality, finorza, abyssgazer, hypermemories, avantgarde, opia, rei, hollow, codeleviathan, latentduality | - | - |  |
 | 50 | 49 | 70 | - | - | - | - | 3 | - |  |
 | 51 | 50 | 2 | - | - | - | - | - | - |  |
 | 52 | 51 | 12 | speedlimit | 45 | - | - | - | - |  |
@@ -109,9 +109,9 @@ Dokumen ini adalah template untuk menyusun 70 step (`position 0` s/d `69`) map W
 | 62 | 61 | 44 | - | - | - | - | - | - |  |
 | 63 | 62 | 71 | - | - | pack_id | kurumi, yue | 3,4 | fragment:150 |  |
 | 64 | 63 | 30 | - | - | - | - | - | - |  |
-| 65 | 64 | 85 | randomsong | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara, rendajoceky, armageddon, symphonyop1chaos | 3 | - |  |
-| 66 | 65 | 90 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara | 3 | - |  |
-| 67 | 66 | 95 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara | 3 | - |  |
-| 68 | 67 | 1 | - | - | song_id | rei, hate, millionpp, finorza, calamitytempest, apocalypserebellion, rinka, suhouteni | 2,3,4 | - |  |
-| 69 | 68 | 1 | - | - | song_id | hivemindrmx, ifirmx, ignotusafterburn, lfdyrmx, mismal, overdead, redandblueandgreen, singularityvvvip, unknownrmx | 2 | - | All 9 April Fools charts |
+| 65 | 64 | 85 | randomsong | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara, rendajoceky, armageddon, symphonyop1chaos, codeleviathan, latentduality | 3 | - |  |
+| 66 | 65 | 90 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara, codeleviathan, latentduality | 3 | - |  |
+| 67 | 66 | 95 | - | - | song_id | parvorbital, hate, unsanmusho, surtrswish, thrinospygmalion, rtx20000, avenoir, anu, amara, codeleviathan, latentduality | 3 | - |  |
+| 68 | 67 | 1 | - | - | song_id | rei, hate, millionpp, finorza, calamitytempest, apocalypserebellion, rinka, suhouteni, hollow, codeleviathan, latentduality, ordirehv, chronomia | - | - |  |
+| 69 | 68 | 1 | - | - | song_id | hivemindrmx, ifirmx, ignotusafterburn, lfdyrmx, mismal, overdead, redandblueandgreen, singularityvvvip, unknownrmx, hollow, codeleviathan, latentduality, ordirehv, chronomia | - | - | All 9 April Fools charts |
 | 70 | 69 | 0 | - | - | - | - | - | `world_song:tokonagi` | Finish → auto-trigger unlock scene `tokonagi` |
