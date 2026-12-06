@@ -37,6 +37,81 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.3.5` — 2026-12-06
+- **Songlist Metadata, Side/BG Polarity Audit & Custom Inverse Backgrounds**:
+  - Updated chart constants & BPM overrides in `database/songs/songlist` and synced `chart` ratings (`mixxion` BYD `12.0 → 12.2`, `calamitytempest` FTR `12.4 → 12.3`, `disorder` ETR `11.0 → 10.5`, `abyssalduality` `side: 3 → 4`, `fracturedangel` top `bpm: "73-301"` / `bpm_base: 150` + BYD override `bpm: "301"` / `bpm_base: 301`).
+  - Aligned `side` ↔ `bg` polarity (`arcaeamashup`, `worldsendloneliness`, `fracturedangel` → `side: 0`; `trainnozero1` → `finale_conflict`/`finale_light`) and paired vanilla/non-vanilla `bg_inverse` (`flay`, `atamawarui`, `fuckinghigh`, `grenade`, `hardcoresyndrome`, `hypermemories`, `hoshifuri`, `leadlight`, `avys`, `evenattheend`, `triplesix`, `zenith`, `lachrymare`, `reetenshi`).
+  - Generated and polished custom `1920×1440` RGB inverse BGs (`evenattheend/vivid_conflict.jpg`, `sdvx_light.jpg`) plus shared `ebulition_light.jpg` / `ebulition_conflict.jpg`.
+  - Bumped release build to **`arcelest_2.3.5_release.apk`**.
+
+### `v2.3.4` — 2026-12-06
+- **Native Anomaly Client — Fix World Mode `tokonagi` Auto-Trigger Preview Unlock Scene (`Patch 41b`)**:
+  - Replaced dead `0x016E3080` (`ItemType == 2`) World Mode hook with `Cave W` (`0x0780570`, `world_obtained` hooked from `0x016E301C: bl #0x16E622C`), catching `ItemType == 1` (`"world_song"`/`"single"`) when `Item->item_id == "tokonagi"`.
+  - After the step arrival delay (`s8`), `world_toko_start` fades in `BlackCurtain` (`0.4s`) on the active `WorldMapScene` and launches `SongSelect`'s `SpecialSceneVideoChallenge` flow (`0x017968BC` + `ChallengeListener` thunk -> `0x00AE93AC`), immediately playing `tokonagi/video.mp4` followed by the `ChallengeDialog` difficulty selector (`FTR 11` & `BYD 12` exposed cleanly via `world_diff_unlock` at `0x017969E4`, and cleaned up via `world_clear_fromworld` at `0x01796A88`).
+  - Restored vanilla `0x016E3080` bytes and bumped release build to **`arcelest_2.3.4_release.apk`**.
+
+### `v2.3.3` — 2026-12-05
+- **Practice Mod UI — Match `folder-jump` Button Scale/Gap & Hide `AUTOPLAY` Badge on Admin `Upload=ON`**:
+  - Moved `celest_practice_hex*.png` out of `/1080/` into `assets/img/songselect/` (matching `folder-jump-up.png` / `folder-jump-down.png` so Cocos does not apply `2/3` `ContentScaleFactor` downscaling), and anchored it in unscaled `SongSelectScene` units (`x = visW - 237.0, y = 33.5, scale = 0.94`, status pill `y = 79.0`) directly beside `folder-jump-up` (`visW - 140.0, 38.0`), matching both the `44pt` visual height and the `~21–24pt` interlocking chevron gap across all aspect ratios.
+  - Updated `hook_result_fmt_badge` in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py#L2680-L2715) to suppress the Result Screen `"AUTOPLAY"` badge whenever an admin has **`Upload=ON`** (`PS_IS_ADMIN != 0 && PS_ADMIN_UPLOAD != 0`).
+  - Bumped release build to **`arcelest_2.3.3_release.apk`**.
+
+### `v2.3.2` — 2026-12-05
+- **Practice Mod UI — Reposition Result Screen `AUTOPLAY` Indicator Under Grade Score**:
+  - Moved the Result Screen cyan `"AUTOPLAY"` pill in [`fn_result_build_ui`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py#L2620-L2665) from under the top-left navbar (`135*scale, visH - 122*scale`) to directly beneath the Grade Score panel (`visW * 0.5, visH * 0.5 - 167*scale`), centered between `EX+` / card bottom border and the `PURE` judge row (`12408B / 49152B`).
+  - Bumped release build to **`arcelest_2.3.2_release.apk`**.
+
+### `v2.3.1` — 2026-12-05
+- **Practice Mod UI Assets & Result Screen `AUTOPLAY` Indicator**:
+  - **Custom Song Select Trigger Icons (`practice.png` / `practice-pressed.png`)**:
+    - Replaced generated hexagon placeholder textures in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py) with user-authored chevron wing textures [`ArcaeaServerFork/tools/assets/practice.png`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/assets/practice.png) (`125x70`) and [`practice-pressed.png`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/assets/practice-pressed.png) (`123x69`), aligned flush to the left of `folder-jump-up` (`^`) (`x = visW - 266*scale, y = 43.0`, `sx = sy = 0.96*scale`, status pill `y = 84.0`).
+  - **Result Screen `"AUTOPLAY"` Badge (`M4_RESULT_UI_SITES` / `hook_result_fmt_badge`)**:
+    - Hooked all 8 `ResultScene` variants' score-formatting callsites (`0x007C81C8`, `0x00A93EBC`, `0x00BAE0D0`, `0x00CF2388`, `0x01025AB0`, `0x01194F10`, `0x013F4BA0`, `0x01A58890` $\to$ `fn_result_build_ui` in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py), cave `12400B / 49152B`).
+    - Latches `PS_RESULT_AUTO` (`PS_BASE + 0x134`) during gameplay ticks whenever Autoplay runs, rendering a bright cyan (`#66E3FF`) `"AUTOPLAY"` indicator pill below the Result TopBar (`x = 135*scale, y = visH - 122*scale`) when Autoplay was active (suppressed on manual speed-only runs and Link Play).
+  - Verified with `celest-audit --fix` (7/8 `[PASSED]`, Poin 3 expected `[WARNING]`, zero fatal errors), Unicorn ARM64 emulation (4 ResultScene cases + `x0` preservation), and live Waydroid verification on **`arcelest_2.3.1_release.apk`** (*Daijobu desu ka?* `[FTR 11]` `AUTO 2.00x` $\to$ ResultScreen `"AUTOPLAY"` badge + `PURE MEMORY 10'001'391` + `PM:m2_blk_local`/`PM:m2_blk_net`, clean reset upon returning to Song Select, and flush `practice.png` alignment left of `^`).
+  - Bumped release build to **`arcelest_2.3.1_release.apk`**.
+
+### `v2.3.0` — 2026-12-05
+- **Practice Mod M4 — Global Song Select Popup, Autoplay Stability Fix & Game Screen UI Removal**:
+  - **Bottom-Right Song Select Trigger (`SongSelectScene` @ `0x00B48A54`, `0x01934410`, `0x01600738`)**:
+    - Generated standalone hexagon slider icon assets (`assets/img/songselect/1080/celest_practice_hex.png` and `celest_practice_hex_pressed.png`) from `songfilter-filter-button.png` and placed the trigger to the left of `folder-jump-up` (`^`) (`x = visW - 275*scale, y = 43.0`), completely clear of the top navbar `"Select a Song"`.
+    - Added a compact dark pill status indicator (`PS_SS_TRIG_BG` / `PS_SS_TRIG_TXT`) right above the hexagon icon (`y = 86.0`) that appears only when Practice settings are armed (`AUTO` or `SPD != 1.00x`) and stays hidden when idle or inside Link Play.
+  - **Refined Global Practice Modal (`fn_open_practice_popup`)**:
+    - Enlarged the `pause_backing.png` modal wrapper (`sx = 0.56*scale, sy = 1.38*scale`) to cleanly frame all controls top-to-bottom.
+    - Removed `"CELEST PRACTICE MOD"` title header and all 5 speed preset shortcut chips (`0.25x`–`2.00x`), keeping the `-0.05` / `1.00x` / `+0.05` stepper under **`Chart SPD`**, **`PITCH LOCK`**, **`AUTOPLAY`**, Admin-only **`Upload`** (hidden + non-admin blocked with info notice), **`RESET ALL`**, and **`CLOSE`** (dark high-contrast labels).
+  - **Clean Vanilla Game Screen & Scudo Scene-Transition Fix**:
+    - Removed `PauseLayer` Practice trigger injection (`HOOK_PAUSELAYER_EPILOG`) and `GameScene` HUD badge overlay during active gameplay so Gameplay & Pause screens stay clean vanilla while configured Practice audio speed (`0.25x–2.00x`), `FMOD_DSP_TYPE_PITCHSHIFT`, `MusicTimer` scaling, `Autoplay`, Link Play guards, and M2 save/upload isolation run silently in the background.
+    - Replaced shared `Node::onExit` hook (`0x019D7EB4`) with `GameScene::~GameScene` (`0x009C1FC4`) and removed `FN_TEXT_OUTLINE` from `fn_make_text`, resolving the scene-transition `Scudo ERROR: invalid chunk state` crash on song start.
+  - Verified with `celest-audit --fix` (7/8 `[PASSED]`, Section 3 expected `[WARNING]` for extended/custom syntax; 0 fatal issues), Unicorn ARM64 logic/UI tests, and live Waydroid verification (`Ogyarinizer`, `daijobudesuka`, Link Play room trigger hiding + reset, and quit reset) on **`arcelest_2.3.0_release.apk`**.
+
+### `v2.2.2` — 2026-12-04
+- **Fix `infalsus` Pack Switch (`toggle_packimage_button`) Visibility & Persisted Toggle State**:
+  - Extended **Patch 49b** (`_patch_alt_pack_banner` @ `0x01C0A100`) in [patch_arcaea.py](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py#L2353-L2419) to hook all three required sites in `libcocos2dcpp.so`:
+    1. `0x0152D804` (`getAltBannerPath`): returns `songs/pack/select_infalsus_alt.png` for `infalsus`.
+    2. `0x0192F5E0` (`PackSelectCell::updateTogglePackImageButton`): returns `1` for `infalsus` so `toggle_packimage_button` is visible, enabled, and fades in cleanly just like *Lasting Eden* / *Severed Eden*.
+    3. `0x00F6FFEC` (initial banner state getter): queries `0x013F7010` (`packimg_infalsus` user pref) so `infalsus` defaults to `select_infalsus.png` and persists the toggled `select_infalsus_alt.png` choice across restarts (all 3 hooks verified via Unicorn ARM64 emulation).
+  - Bumped release build to **`arcelest_2.2.2_release.apk`**.
+
+### `v2.2.1` — 2026-12-04
+- **Batch 11 Revisions, Pack Layout & Dual Banner, Dream Diffs, Rinka BYD Restoration & Chart/Preview Updates**:
+  - **Patch 49b (`_patch_alt_pack_banner` @ `0x01C0A100`)**: Hooked `getAltBannerPath(Pack*)` (`0x0152D804`) in `libcocos2dcpp.so` so **`infalsus`** (*In Falsus*) supports dual-image pack banner switching ([select_infalsus_alt.png](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/select_infalsus_alt.png) / `1080_select_infalsus_alt.png`) while keeping the pack title `"In Falsus"` unchanged.
+  - **Pack Organization & Main Story Chapters**: Moved `tokonagi` into `infalsus`, restored `chronomia` back to `yue` and `ordirehv` back to `kurumi` (and updated VPS/local store prices: `infalsus=400`, `yue=700`, `kurumi=2900`, removed `tokonagi` single purchase), and removed the `konzetsu` Main Story override in `patch_arcaea.py` (`konzetsu` restored to `mainstory2`, keeping `yugamu` in **Main Story Chapter 1** `mainstory`).
+  - **Rinka BYD Restoration & Marenol Final Gray Arc**: Restored [rinka/3.aff](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/rinka/3.aff) (`rating: 12`, `constant: 12.2`, `legacy11: true`), converted `rinka/0.aff`–`2.aff` to placeholders (`rating: 0, constant: 0`), and changed the final playable blue arc (`142265..146551`, color `0` $\to$ `3`) in [marenolfinal/3.aff](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/marenolfinal/3.aff) to grey (`rei`-style).
+  - **Metadata, Side, Dream Diff, Audio Preview & Jacket Fixes**:
+    - Set `side: 3` on `happyend`, `ascensiontoheaven` (no inverse), and `aragami` (removed `bg_inverse` / no inverse).
+    - Applied `Dream` difficulty alias (`legacyftr: "dream"`, `ratingClassAlias: 2`) to `iwannabeagirl`, `fable`, `euphoria`, `reworld`, `daichinisakusenritsu`, and `postliminium`.
+    - Standardized composer display `"Camellia"` $\to$ `"かめりあ"` on `mobius`, `spineternally`, `theatorecreatore`, `thekingoflions`, `hollow`, and `slimeincident` (keeping `"Camellia"` searchable in `search_artist`).
+    - Regenerated `nonmelodicragez` 4 RGB JPEG jackets via 4× Swin2SR from `原版.jpg`, unified `suito/4_preview.ogg` with `suito/preview.ogg`, and re-sliced `mysticlightquest/preview.ogg` cleanly to `0:35–1:15` (`35000..75000` ms, `40.0s`).
+  - Audited with `celest-audit --fix` (`[PASSED]`), synced VPS `celest-server` `/songs` + live DB migration, and built **`arcelest_2.2.1_release.apk`**.
+
+### `v2.2.0` — 2026-12-04
+- **Batch 11 Charts, Official `Grievous Lady` + Laur Remix, New Side Story Pack `In Falsus`, Re-enabled `Vicious Labyrinth` & Tokonagi Chapter 1 Update**:
+  - Imported **15 new Batch 11 songs**, merged `SyNNerZy` ETR `10.7` into existing `suito` (`rotaeno`, `audioOverride: true` boosted `+9.00 dB`), unified official `lowiro.grievouslady` `[0..2]` (verbatim via `OFFICIAL_CHART_DIFFS`, exempted from mutative chart normalization) with `SyNNerZy`'s *Grievous Lady (Laur Remix)* (`[3]` BYD `11.8`, `audioOverride: true`, `jacketOverride: true`, custom BG `grievouslaur.jpg`) in reopened pack **`yugamu`** (*Vicious Labyrinth*), and skipped 100% server duplicate `Amorgz.BokuranoWars` (`543` total songs, `775` rated charts).
+  - Created new Side Story pack **`infalsus`** (*In Falsus*, using updated `select_infalsus.png` + `1080_select_infalsus.png` banners), moved existing *In Falsus* songs (`codeleviathan`, `hollow`, `ordirehv`, `chronomia`) into `infalsus`, and added `latentduality` (BYD `11.5`, custom BG `latentduality.jpg`).
+  - Finalized user-confirmed mappings: `leporteurdombre` (`orzmic`, `Inseki` FTR `10.7` + `UltraDark` ETR `11.7`, BG `leporteur.jpg`, `track: dark_vs`), `viyellasmelancholy` (`10+` `10.7`, `+11.60 dB` audio boost, `noinput` decoy trace group + `-16M` BPM clamp), `happyend` (`phigros` Inscribed `11` `11.6`, BG `benevolessence.jpg`), `hyouryuu` (`cytusii`, `cytus_boss`), `nonbreathoblige` (`proseka`, `virtualsingers_light`/`virtualsingers_conflict`), and `ressistance` (`kalpa`, Swin2SR 4× jacket).
+  - Updated World Chapter 1 (`chapter1_tokonagi.json`) **Steps 65–68** (kept cap at Step 69) with *In Falsus* restrict songs and removed Step 68's `restrict_difficulty: 2` restriction.
+  - Synchronized VPS `celest-server` `/songs`, `chapter1_tokonagi.json`, and live SQLite DB migrations (`arcaea_database.db`), and rebuilt **`arcelest_2.2.0_release.apk`**.
+
 ### `v2.1.3` — 2026-12-04
 - **Patch 40b Custom Partner Display Names & Sheila PNG Canvas Crop Optimization**:
   - Added **Patch 40b** (`_patch_partner_names` @ `0x01C0A000`) in `ArcaeaServerFork/tools/patch_arcaea.py`, hooking `Character::getLocalizedName` (`0x00ECB078`) and `Character::getName` (`0x0141B60C`) fallback branches (`w0 > 101`) to return **`Aru`** (`102`), **`Kalpa`** (`103`), **`Miell`** (`104`), and **`Sheila`** (`105`) instead of empty string `""` at `0x5877D3` (verified for IDs `102..106` across both getters via Unicorn ARM64 emulation).

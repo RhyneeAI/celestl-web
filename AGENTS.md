@@ -169,7 +169,7 @@ celest-audit --bg
 
 # 6. Rebuild patched APK (Pre-build integrity hook will automatically run; bump version on songs/metadata/lib changes)
 cd /home/luhung/Documents/project/Celestl
-/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.1.3_release.apk
+/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.3.5_release.apk
 
 # 7. Connect ADB to Waydroid and install patched APK
 celest-apk-update
@@ -183,14 +183,13 @@ celest-server-stop
 
 ---
 
-## 4. Active Development Progress — Practice Mod Client (`v2.0.0`)
+## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.3.5`)
 
-- **Target Release**: **`arcelest_2.0.0_release.apk`** (`v2.0.0` MAJOR bump from deployed baseline `v1.10.20`).
+- **Target Release**: **`arcelest_2.3.5_release.apk`** (Songlist constant/side/BPM updates + side/BG polarity alignment + custom `vivid_conflict`/`sdvx_light` inverse BGs on top of `v2.3.4` World Mode `tokonagi` auto-trigger & Practice Mod M1–M4).
 - **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
-- **Current Milestone Status (Focused Scope: M1 & M2 First)**:
-  - **Phase 0 (Pre-Implementation Audit)**: `[x]` Done — Verified `libfmodProvider.so` ELF `PHDR[8]` (`PT_NOTE @ 0x238`) + RW `.bss` tail (`0x58578..0x5BFFF`), `MusicTimer::update` (`0x11C47F4` reading `0x0E57E30` monotonic wall-clock), `OnlineUser::parseEnabledFeatures` (`0x0D4681C`), `score/song` (`0x93E6A0`/`0xC4B6E4`), `saveResult`/`updateClearType` refs (`0x1A4CA40`/`0x13EECF8`), and host toolchain (`java` available; `javac`/`d8`/`android.jar` not installed).
-  - **Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync & Minimal UI Drawer)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP chain, `MusicTimer::update` scaling, native 8-button `PauseLayer` control bar & `SPD` HUD badge); verified in Waydroid (`arcelest_2.0.0_release.apk`).
-  - **Milestone 2 (`M2` — Admin RBAC, `sessionAssisted` Latch & Score/Local DB Guard)**: `[~]` Implemented (`M2.1`–`M2.4` done + verified via Flask tests, Unicorn ARM64, and Waydroid non-admin isolation `PM:m2_blk_local`/`PM:m2_blk_net` + `SPD 1.00x*` latch/Retry reset); live VPS admin toggle test (`Beef`) awaits pushing & deploying `M2.1`–`M2.2` server update.
-  - **Milestone 3–4 (`M3` Autoplay Engine & `M4` `v2.0.0` Final Release)**: `[ ]` Deferred until M1 & M2 pass Waydroid + live VPS verification.
+- **Milestone Status**:
+  - **Phase 0 & Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP cascade & `MusicTimer::update` scaling).
+  - **Milestone 2 (`M2` — Admin RBAC, `sessionAssisted` Latch & Score/Local DB Guard)**: `[~]` Implemented & verified via Flask tests, Unicorn ARM64, and Waydroid isolation (`M2.1`–`M2.4`); live online result-screen upload check (`M4.4` `Beef` vs non-admin) remains for final online test matrix.
+  - **Milestone 3–4 (`M3` Autoplay & `M4` Global Song Select Popup + Result Indicator Release `v2.3.3`)**: `[x]` Implemented (`M4.1`–`M4.3`) — Custom `practice.png`/`practice-pressed.png` chevron trigger (`img/songselect/celest_practice_hex*.png`, `visW - 237, y = 33.5, scale = 0.94`) flush left of `^`, enlarged `pause_backing.png` wrapper (`Chart SPD` stepper, `PITCH LOCK`, `AUTOPLAY`, Admin-only `Upload`, `RESET ALL`, `CLOSE`, no title/preset chips), `ResultScene` cyan `"AUTOPLAY"` badge below Grade Score across all 8 result variants (`M4_RESULT_UI_SITES`, hidden when Admin `Upload=ON`), Link Play guard + auto-reset, clean vanilla `PauseLayer`/`GameScene` during gameplay, and `GameScene::~GameScene` (`0x009C1FC4`) Scudo transition fix on `arcelest_2.3.3_release.apk`.
 
 
