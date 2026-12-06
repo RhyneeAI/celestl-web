@@ -37,6 +37,35 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.3.8` — 2026-12-06
+- **Practice Mod `"C"` Trigger Visibility Matching `folder-jump-up` (`practice_mod.py`)**:
+  - Fixed the Practice Mod `"C"` chevron button re-appearing on Pack Selection because `[SongSelectScene + 0x338]` remained `0` there.
+  - Moved `HOOK_SONGSELECT_UPD` from function prologue `0x01600738` to **`0x01600938`** (`orig: ldr x8, [x19, #0x3e0]`, directly after `SongSelectScene::update` computes `w22` and sets `folder-jump-up->setEnabled(w22)`) and updated `fn_ss_sync_state()` to hide `"C"` unless `folder-jump-up->_enabled` (`[[PS_SS_SCENE + 0x3F8] + 0x312] != 0`) and Link Play is inactive.
+- **Asmodeus (`42flux` FTR $\to$ `asmodeus`) Replay Trigger, Unlock Persistence, `songlist` & Anomaly Visual Fix (`Patch 41` in `patch_arcaea.py` & `songlist`)**:
+  - **Eliminated Ether Strike Visual Leakage**: Extended `patch_arcaea.py` Section 6b to replace **all** Fracture Ray anomaly transition assets (`etherstrike.jpg`, `etherstrike_.png`, `etherstrike_2.png` preserving shard alpha, and `etherstrike_o.png` with boosted alpha `>= 192`) in `assets/img/bg/` & `assets/img/bg/1080/` with resized `asmodeus.jpg` derivatives.
+  - **Restored Replay Anomaly Trigger (`0x008332BC..0x008332CC`)**: Patched `SpecialSceneFractureRayTrigger::init` (`mov w20, #1; nop; nop` at `0x008332C0`) to bypass the missing Luminous Sky `[SaveData + 0x96]` story flag once `asmodeus` is unlocked and Hikari Zero (`character_id == 14`) with unsealed skill is equipped.
+  - **Fixed Unlock Persistence (`0x004ECC70` cave $\leftarrow$ `0x0106BE58` / `0x0106C1BC`)**: Added the `AnomalyUnlock` persistence cave calling `SaveData` type-101 sync (`0x00D498A0`), `SaveData + 0x30` unlocklist update (`0x0147A8F0("asmodeus", diff)`), and `SaveData::save()` (`0x009FC9E8`) on both `w28 == 3` unlock and clear paths, and removed `"hidden_until": "song"` from `"asmodeus"` `[0, 1, 2]` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) (matching vanilla `fractureray` and `grievouslady`) so `asmodeus` never re-hides after unlocking.
+  - Verified with `celest-audit --fix`, Capstone disassembly, Unicorn ARM64 emulation (PT_LOAD-accurate), and bumped release build to **`arcelest_2.3.8_release.apk`**.
+
+### `v2.3.7` — 2026-12-06
+- **SongSelect Admin Leaderboard Cap & Settings Stutter Fix (`Patch 51` in `patch_arcaea.py` + server `ADMIN_MAX_FRIEND_COUNT`)**:
+  - Fixed ~9.1s freeze when entering `SongSelectScene` on admin accounts (`1nne`, `Beef`) and per-frame stuttering when opening Main Settings (`SettingsLayerV2`) over `SongSelectScene` on high-refresh-rate devices (Poco Pad 120Hz): `ADMIN_MAX_FRIEND_COUNT = 9999` caused `0x0196B2D0` (`0x0196B938..0x0196BC60`) to synchronously allocate and keep mounted `10,000` LeaderboardCell node subtrees (~40,000 Cocos2d-x nodes).
+  - Added **Patch 51** capping the pre-allocated SongSelect leaderboard cell pool (`0x0196B954`, `[20..100]`) and `/score/song/friend` fetch limit (`0x00E3C70C` -> cave `0x007809C0`, `<= 100`) on the client, and lowered server `ADMIN_MAX_FRIEND_COUNT` from `9999` to `100` in `core/config_manager.py`, `core/constant.py`, and `core/user.py`.
+- **Fix Patch 50 `.data.rel.ro` Cave Collision (`Tokens::LBRACK` Crash on `suito` FTR/ETR & `[arctap(...)]` Charts)**:
+  - Relocated **Patch 50** (`patch_etr_audio_override`) code cave from raw offset `0x01A78760` (which collided with the start of `.data.rel.ro` / `VA 0x01A7C760` right after `.text + .plt` ended at `0x01A78760`, corrupting the `offset_to_top` header `0x01A7C9D0` of `Tokens::LBRACK` vtable `0x01A7C9E0` and breaking `Tokens::LBRACK::equals` on `arc(...)[arctap(...)];` lines with `expected SEMI, got LBRACK instead.`) to verified empty RX padding at **`0x01C0A800`** inside `PHDR[4]` (`via va_to_off`).
+- **Tokonagi Song Select Sealed-Skill Trigger & In-Game BGA Activation (`Patch 41b`)**:
+  - Moved `songselect_entry` hook from `0x00D0AB10` up to `0x00D0AAB0` (before vanilla `w24` partner `97`/`98` Fatalis Hikari gate) inside `Cave W` (`0x00780570..0x007809B4`), so selecting Play on `tokonagi` in Song Select with **any** skill-sealed partner launches `tokonagi/video.mp4` (`g_tokonagiPending = 1`) and `ChallengeDialog` difficulty selector (with `0x017969E4` `world_diff_unlock` inspecting `Chart->songId` at `[x0+0xB8]` to expose `FTR 11` & `BYD 12+` while hiding dummy `PST`/`PRS` placeholders).
+  - Fixed `tokonagi/video_1080.mp4` in-game BGA not playing after launching from `ChallengeDialog`: `ChallengeDialog` pre-populates `[GameScene+0x308]` (`DeinosFirstPlay*`), causing vanilla `TriggerFactory` (`0x00A856A0: cbnz x19, #0xa85930`) to bypass `0x00A85F5C` (`Cave B`). Added `tf_entry_clear` (`0x00A85640`) and `tf_prepopulated` (`0x00A856A0`) in `Cave A` (`0x0DE8CA4..0x0DE8D40`) to reset `g_tokonagiActive` on entry and activate `g_tokonagiActive = 1` + `g_lastSeekTarget = -5.0f` when `[GameScene+0x318] == "tokonagi"` with a skill-sealed partner.
+- **Hide Practice `"C"` Button in Pack Select (`practice_mod.py`)**:
+  - Updated `fn_ss_sync_state()` (`0x01C01EF4`) to read `SongSelectScene::_inPackSelect` (`[PS_SS_SCENE + 0x338]`, set at `0x00EEF038` when `PackSelectionLayer` opens and cleared at `0x00F4D7AC` on close), auto-closing any open Practice popup and hiding the `"C"` trigger + status pill whenever Pack Select is active, while preserving armed speed/autoplay state when returning to Song Select.
+  - Bumped release build to **`arcelest_2.3.7_release.apk`**.
+
+### `v2.3.6` — 2026-12-06
+- **Native ETR `4.ogg` (`_audio_4`) AudioOverride Fix (`Patch 50` in `patch_arcaea.py`)**:
+  - Fixed vanilla `libcocos2dcpp.so` (`7.1.0c`) hardcoding `audioOverride` (`"3"`, `"3.ogg"`, `"_audio_3"`) exclusively to Beyond (`ratingClass == 3`) across required-file checks, download metadata parsing, URL task queuing, and `additional_files` filename mapping—causing `*_audio_4` (`4.ogg`) to never download, triggering endless download loops (`rotaeno` / `suito` ETR), and blocking Play/Start (`"Unable to start song due to missing files"`) on ETR `audioOverride: true` songs (`suito`, `braveroad`, `leporteurdombre`, `dangeroooous`).
+  - Added **Patch 50** (`patch_etr_audio_override`, initially `@ 0x01A78760`, relocated in `v2.3.7` to `0x01C0A800` in `PHDR[4]`) hooking 4 sites (`0x0144B720` `getRequiredFileKeys`, `0x013B9388` `DownloadList` parser, `0x011DF804` URL resolver, `0x013BA5CC` `additional_files` `"4.ogg"` mapper) so `Chart(4)->audioOverride` (`<song>_audio_4`) downloads, checksum-verifies, caches, and launches identically to BYD `3.ogg`.
+  - Bumped release build to **`arcelest_2.3.6_release.apk`**.
+
 ### `v2.3.5` — 2026-12-06
 - **Songlist Metadata, Side/BG Polarity Audit & Custom Inverse Backgrounds**:
   - Updated chart constants & BPM overrides in `database/songs/songlist` and synced `chart` ratings (`mixxion` BYD `12.0 → 12.2`, `calamitytempest` FTR `12.4 → 12.3`, `disorder` ETR `11.0 → 10.5`, `abyssalduality` `side: 3 → 4`, `fracturedangel` top `bpm: "73-301"` / `bpm_base: 150` + BYD override `bpm: "301"` / `bpm_base: 301`).
