@@ -37,6 +37,14 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.3.10` — 2026-12-07
+- **Chart Updates & Re-Download Sync (`stellarfragment`, `straysoularound`, `jouou`, `ificanstoponeheart`)**:
+  - Updated `stellarfragment/2.aff`, `straysoularound/2.aff`, `jouou/3.aff`, and restored/updated `ificanstoponeheart/2.aff` (from `Yue.IfICanStopOneHeartFromBreaking`), then ran `celest-audit --fix` (all 4 songs `[PASSED]` Poin 1–8 cleanly, stripping non-native ArcCreate `SceneControl` calls in `jouou/3.aff` and normalizing syntax).
+  - Updated `"date"` timestamps in `ArcaeaServerFork/database/songs/songlist` and synced `database/song_cache.db` via `SongFileCache.sync_all()` so connected clients detect the update and re-download the refreshed charts.
+  - Restored `database/songs/avataar/2.aff` to clean `HEAD` after source partition NTFS corruption (to be updated later once a clean copy is supplied).
+  - Added `nz: bool = False` parity to `_arm64_cbz_w` in `ArcaeaServerFork/tools/patch_arcaea.py` (`_CaveAsm.cbz` static type fix).
+  - Bumped release build to **`arcelest_2.3.10_release.apk`**.
+
 ### `v2.3.9` — 2026-12-06
 - **Background Polish (`heptagramme`, `wewanttorun`, & `sdvx` Pack)**:
   - Gently darkened the bright white central top diamond (`▽`, center at `x=959, y_tip=444`) in `ArcaeaServerFork/database/songs/heptagramme/heptagramme.jpg` using a warm rose-plum curve so the diamond contour stands out clearly against the portal glow.
