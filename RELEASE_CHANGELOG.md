@@ -37,6 +37,15 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.2` — 2026-12-07
+- **Packlist Crash Fix (`Patch 49b` `anima` Register Clobber) & Batch 12 Wave 2 Constant Adjustments**:
+  - **Fixed `PackListLayer` `SIGSEGV` crash in `Patch 49b` (`_patch_alt_pack_banner`, `0x01C0A178` $\leftarrow$ `0x00F6FFEC`)**: Adding `"anima"` to `database/songs/packlist` routed `sub_f6fd1c(Pack*)` through its native `anima` branch (`0x00F6FFF4..0x00F700D0`), which overwrites `w20` with a `0`/`1` boolean before branching back to `0x00F6FFEC`, causing `entry_state` (`ldrb w10, [x20]`) to dereference `0x0` (`x30 = 0x00F700CC`). Updated `entry_state` in [`ArcaeaServerFork/tools/patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py#L2782-L2787) to guard `cbz x19, state_zero` and read `add x11, x19, #8` (`Pack->id`) safely. Verified Packlist (`PACKS 37`), `Main Story`, `Side Story`, `Collaboration`, and `Variety` (`Extant Anima` & `Arcaea Next Stage`) on Waydroid without crash.
+  - **Adjusted Batch 12 Wave 2 Constants & Synced Live VPS**:
+    - `destruction321`: `[3]` BYD `13.4 -> 13.0` (`"rating": 13, "ratingPlus": false, "constant": 13.0`).
+    - `supernova`: `[3]` BYD/Encore `13.3 -> 13.1` (`"rating": 13, "ratingPlus": false, "constant": 13.1`; `[4]` ETR stays `12.3`).
+    - Updated [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist), [`identifikasi_chart_batch12.md`](file:///home/luhung/Documents/project/Celestl/identifikasi_chart_batch12.md), live VPS `arcaea_database.db` (`chart`, `best_score`, `recent30`, `user.rating_ptt` via `recalculate_ratings.py` + `sqlite3.backup()`), and `SongFileCache`.
+  - Rebuilt and released **`arcelest_2.4.2_release.apk`**.
+
 ### `v2.4.1` — 2026-12-07
 - **Batch 12 Wave 2 Import & Chart Mergers (`DESTRUCTION 3,2,1`, `SUPERNOVA`, `Achromatic City`, `HE4VEN`, `終望`)**:
   - Executed via [`ArcaeaServerFork/tools/execute_import_batch12_wave2.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12_wave2.py) (`554` total songs, `808` rated charts):
