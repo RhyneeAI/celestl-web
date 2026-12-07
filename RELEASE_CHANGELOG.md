@@ -37,6 +37,16 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.1` — 2026-12-07
+- **Batch 12 Wave 2 Import & Chart Mergers (`DESTRUCTION 3,2,1`, `SUPERNOVA`, `Achromatic City`, `HE4VEN`, `終望`)**:
+  - Executed via [`ArcaeaServerFork/tools/execute_import_batch12_wave2.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12_wave2.py) (`554` total songs, `808` rated charts):
+    - `destruction321` (`phigros`): merged `[3]` BYD `13` (`13.4`, `M.O.P.E vs. pMEo.(Frowre)`) alongside existing FTR `11.5`, aligned `+4 ms` to shared server `base.ogg` (`angley` scaled `×10`, `enwidenlane -> enwidenlanes`, duplicate ArcTap fixed).
+    - `supernova` (`vstasis`): moved existing BYD `12.3` (`3.aff`, `Cycle Count:8266`) to **`[4]` ETR `12` (`12.3`)**, and imported `NOITACRETLA`'s `[0..3]` charts (`7.0 / 9.8 / 11.8 / 13.3` Encore `13`) aligned `+5 ms` to shared server `base.ogg` (stripped `<color>` tags & `max=miss` wrapper).
+    - `achromaticcity` (`sdvx`): `[2]` FTR `10+` (`10.9`, `MitsuneMuko`), `side: 0`, `bg: "sdvx_light"`, `bg_inverse: "sdvx_conflict"`.
+    - `he4ven` (`sdvx`): `[2]` FTR `11` (`11.0`, `MitsuneMuko`), `side: 0`, `bg: "sdvx_light"`, `bg_inverse: "sdvx_conflict"`, audio boosted `+1.90 dB`.
+    - `tsuimochi` (`single`): `[2]` FTR `9` (`9.4`, `pMEo.(Frowre)` / `Fl00t`), `side: 1`, `bg: "bloom_conflict"`, `bg_inverse: "bloom_light"`, audio boosted `+6.50 dB`.
+  - Added Level `13` / `13+` table buckets to [`test_08_progression_statistics.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tests/test_08_progression_statistics.py), audited cleanly via `celest-audit --fix` (`[PASSED]` Poin 1–8, `0` errors), and bumped release APK to **`arcelest_2.4.1_release.apk`**.
+
 ### `v2.4.0` — 2026-12-07
 - **Batch 12 Import, Official Chart Mergers (`Factorder`, `MARENYX`), Pack Reactivations, & World Restrictions**:
   - Imported/merged all 10 Batch 12 entries via [`ArcaeaServerFork/tools/execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py) (`551` total songs, `800` rated charts):

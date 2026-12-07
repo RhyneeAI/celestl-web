@@ -169,7 +169,7 @@ celest-audit --bg
 
 # 6. Rebuild patched APK (Pre-build integrity hook will automatically run; bump version on songs/metadata/lib changes)
 cd /home/luhung/Documents/project/Celestl
-/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.0_release.apk
+/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.1_release.apk
 
 # 7. Connect ADB to Waydroid and install patched APK
 celest-apk-update
@@ -183,9 +183,9 @@ celest-server-stop
 
 ---
 
-## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.0`)
+## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.1`)
 
-- **Target Release**: **`arcelest_2.4.0_release.apk`** (Batch 12 import: 10 new/merged charts across `infalsus`, `anima`, `nextstage`, `taiko`, `cytusii`, and `single`, official `factorder` & `marenyx` chart unifications + pack reactivations, generated Conflict inverse BGs `bloom_conflict` & `nisemono_conflict`, shared `malefisole` BG on `marenoia`/`marenol`/`marenolfinal`, and `chapter1_tokonagi.json` restrictions on top of `v2.3.10`, `v2.3.9` BG polish, `v2.3.8` fixes, `v2.3.7` Patch 51 leaderboard cap, `v2.3.6` ETR `4.ogg` `_audio_4`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.1_release.apk`** (Batch 12 Wave 2 import: `destruction321` BYD `13.4` merge, `supernova` `[0..2]` + Encore `13.3` `[3]` + old BYD `12.3` moved to ETR `[4]`, `achromaticcity` & `he4ven` in `sdvx` with `sdvx_light`/`sdvx_conflict`, and `tsuimochi` in `single` with `bloom_conflict`/`bloom_light`, plus Lv.13 stats support, on top of `v2.4.0` Wave 1, `v2.3.10`, `v2.3.9` BG polish, `v2.3.8` fixes, `v2.3.7` Patch 51 leaderboard cap, `v2.3.6` ETR `4.ogg` `_audio_4`, and Practice Mod M1–M4).
 - **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
 - **Milestone Status**:
   - **Phase 0 & Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP cascade & `MusicTimer::update` scaling).

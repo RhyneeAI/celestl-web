@@ -1,8 +1,16 @@
 # Identifikasi & Audit Teknis Chart Batch 12 (`/home/luhung/Documents/Chart/1batch12`)
 
-> **Status Dokumen:** **SUDAH DI-IMPORT (`arcelest_2.4.0_release.apk`, `v2.4.0`)** — Seluruh 10 entri Batch 12 + merge official `Factorder`/`MARENYX` + BG invers (`bloom_conflict`, `nisemono_conflict`) + BG `malefisole` + restriksi `chapter1_tokonagi.json` telah dieksekusi via [`execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py), teraudit bersih (`celest-audit --fix` 0 error, `551` lagu, `800` rated charts), serta ter-sync ke SQLite DB & `SongFileCache`.
-> **Total Isi Direktori:** **10 arsip utama** (`5` file `.zip` pembungkus Google Drive berisi `6` `.arcpkg` + `5` file `.arcpkg` langsung $\to$ total **`11` `.arcpkg`** untuk **`10` judul lagu unik**).
-> **Ringkasan Temuan Utama:**
+> **Status Dokumen:**
+> - **Wave 1 (`#1`–`#10`) — SUDAH DI-IMPORT (`arcelest_2.4.0_release.apk`, `v2.4.0`):** Seluruh 10 entri awal + merge official `Factorder`/`MARENYX` + BG invers (`bloom_conflict`, `nisemono_conflict`) + BG `malefisole` + restriksi `chapter1_tokonagi.json` telah dieksekusi via [`execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py).
+> - **Wave 2 (`#11`–`#15`) — SUDAH DI-IMPORT (`arcelest_2.4.1_release.apk`, `v2.4.1`):** Seluruh **`5` arsip baru** (`achromaticcity`, `he4ven`, `destruction321` BYD `13.4` merge, `tsuimochi`, `supernova` `[0..3]` + pindah BYD lama `12.3` ke ETR `[4]`) telah dieksekusi via [`execute_import_batch12_wave2.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12_wave2.py), teraudit bersih (`celest-audit --fix` 0 error, `554` lagu, `808` rated charts), serta ter-sync ke SQLite DB & `SongFileCache`.
+> **Total Isi Direktori Saat Ini:** **15 arsip utama** (`5` `.zip` Google Drive + `10` `.arcpkg` langsung $\to$ total **`16` `.arcpkg`** untuk **`15` judul lagu unik**).
+> **Ringkasan Temuan Utama (Wave 1 + Wave 2):**
+> - **Wave 2 (`5` arsip baru):**
+>   - **`2` kandidat MERGE ke lagu eksisting di server:**
+>     1. **`DESTRUCTION 3,2,1`** (`mope.destruction_321.arcpkg`, **`3.aff` BYD `13.4` + `狂.aff`/`蔵.aff` Chart Lab `32.1`**) cocok digabung ke **`destruction321`** eksisting (`phigros`, FTR `11.5` `AMORGZ, RED, REM`; slot `3` BYD & `4` ETR masih kosong) — korelasi PCM max **`0.8163 @ +4.0 ms`** (lagu identik!). Perlu konfirmasi rating `13.4` (tetap `13` atau dinormalisasi ke `12`/`12+`) serta apakah `狂`/`蔵` diikutkan ke slot `4`.
+>     2. **`SUPERNOVA`** (`noitacretla.supernova.arcpkg`, **`0.aff` `7.0` / `1.aff` `9.75` / `2.aff` `11.75` / `3.aff` `13.35`**) cocok melengkapi **`supernova`** eksisting (`vstasis`, yang saat ini `[0, 1, 2].aff`-nya masih dummy `rating: 0` dan punya **BYD `12.3`** `Cycle Count:8266`) — korelasi PCM max **`0.9580 @ +4.9 ms`**. Slot `[0, 1, 2]` dapat diisi langsung (`7.0 / 9.8 / 11.8`), sementara `Encore 13.35` (`3.aff`) bisa masuk slot **`4` (ETR)** jika BYD `12.3` eksisting tetap dipertahankan!
+>   - **`2` lagu baru pack `sdvx` (`MitsuneMuko`):** **`Achromatic City`** (*SOUND VOLTEX*, FTR `10.9`, `arccreate_yugamu.jpg` $\to$ `yugamu` atau `sdvx_conflict`) dan **`HE4VEN ～天国へようこそ～`** (*SOUND VOLTEX*, FTR **`11.0`** tanpa `side` eksplisit $\to$ **wajib konfirmasi `side` & BG**!).
+>   - **`1` lagu baru `single` (`Fl00t`):** **`終望` (`tsuimochi`)** (*DanceRail3*, FTR `9.38` $\to$ `9.4`), audio **`-17.7 dB`** sangat pelan (**wajib boost `+6.5..8 dB`**) dan BG `tsuimochi.png` hanya **`492×369`** RGBA (**wajib Swin2SR 4×** atau ganti `single_conflict`).
 > - **`2` kandidat penambahan slot diff ke lagu eksisting di server (`merge`):**
 >   1. **`Emma`** (`Emma/yryryr.emma.arcpkg`, **ETR `10.9`**, `4.aff`) cocok digabung ke lagu server eksisting **`emma`** (`taiko`, FTR `11.7` oleh `AuRousKiNN`) — durasi & master audio berbeda (`126.77s` vs `132.63s`, korelasi PCM max **`0.17 @ -160 ms`**), sehingga **WAJIB memakai `audioOverride: true`** (`4.ogg` + `4_preview.ogg`).
 >   2. **`End Time`** (`Nbatam4.EndTime.arcpkg`, **PST `2.5`, PRS `6.5`, FTR `9.1`**, `0/1/2.aff`) melengkapi lagu server eksisting **`endtime`** (`single`, yang saat ini `[0, 1, 2].aff`-nya masih dummy `rating: 0` dan hanya memiliki BYD `10.5` `3.aff` `Xitryne`) — **PERHATIAN:** audio arsip (`137.99s`) dan audio server (`138.67s`) memiliki korelasi PCM max hanya **`0.232 @ -720 ms`**; karena native client hanya mendukung `audioOverride` di slot **`3`** (vanilla) & **`4`** (**Patch 50**), perlu penyesuaian offset / resinkronisasi `base.ogg` untuk `[0, 1, 2]` atau konfirmasi strategi merge!
@@ -15,13 +23,18 @@
 
 ---
 
-## 1. Inventaris Lengkap 10 Paket Arsip (`1batch12`)
+## 1. Inventaris Lengkap 15 Paket Arsip (`1batch12`)
 
-> *Catatan kolom `Side` & `Background`:* Kolom `Background` membedakan **`Vanilla`** (terverifikasi ada di `arcaea_7.1.0c.apk`), **`Custom`** (file BG non-vanilla di dalam arsip), dan **`Tidak ada`** (`None` di `.arcproj`).
+> *Catatan kolom `Side` & `Background`:* Kolom `Background` membedakan **`Vanilla`** (terverifikasi ada di `arcaea_7.1.0c.apk`), **`Custom`** (file BG non-vanilla di dalam arsip), dan **`Tidak ada`** (`None` di `.arcproj`). Baris `1a`–`10` sudah di-import (`v2.4.0`); baris **`11`–`15`** adalah tambahan terbaru (**Wave 2**, belum di-import).
 
-| # | Nama File Arsip (Path) | ID Arsip | Judul & Artist | Diff & Rating/CC | Side (`.arcproj`) | Background Arsip | Length | Charter / Illustrator | Origin (Verifikasi Web/Tag) | Status Awal |
+| # | Nama File Arsip (Path) | ID Arsip | Judul & Artist | Diff & Rating/CC | Side (`.arcproj`) | Background Arsip | Length | Charter / Illustrator | Origin (Verifikasi Web/Tag) | Status |
 |---:|---|---|---|---|---|---|---:|---|---|---|
-| 1a | `Chronophobia-...zip` :: `Chronophobia/yryryr.chronophobi4.arcpkg` | `chronophobi4` | **Chronophobia** — `xi vs かねこちはる` *(alias: `--:--:--「Calamity」`)* | BYD `11+` (`11.9`) | `1 (Conflict)` (`track: arcana`) | **Custom:** `bg.jpg` (`1000×750` RGB JPG) | `2:36` (`156.03s`) | `yryryr` *(Jacket: `-`)* | ***In Falsus*** | **Versi Utama**; jacket **`500×500`**; BG `<1080p`; `77× zero_arc_at`, `tg_eq` (`name="free"`), `1× zero_bpm_le0`, **`>= 11.0`** |
+| 1a–10 | *(Wave 1 Batch 12: `Chronophobia`, `Emma`, `Factorder`, `Mémoire`, `MARENYX`, `Cold Sea`, `End Time`, `Evanescent (LeaF)`, `MARENOIA`, `彩 (Aya)`)* | — | — | — | — | — | — | — | — | **SUDAH DI-IMPORT (`v2.4.0`)** |
+| 11 | `mitsunemuko.greycity.arcpkg` | `greycity` | **Achromatic City** — `かめりあ feat. かめりあ` *(alias: `灰色刃 - Ashen Edge`)* | FTR `10+` (`10.9`) | `1 (Conflict)` | **Vanilla (`arccreate_*`):** `arccreate_yugamu.jpg` (`1280×960` JPG) $\to$ **`yugamu`** *(atau `sdvx_conflict`)* | `2:04` (`123.98s`) | `MitsuneMuko` *(Jacket: `あゆた feat. あゆた`)* | ***SOUND VOLTEX*** (*Ashed Wings*, `sdvx`) | **BARU (Wave 2)**; `previewEnd: 5000` (broken preview!); `13× SC non-native` (`bgcreate`/`bgshow`/`bghide`) |
+| 12 | `mitsunemuko.he4ven.arcpkg` | `he4ven` | **HE4VEN ～天国へようこそ～** — `カモメサノエレクトリックオーケストラ` *(alias: `HIK4RI ~夢子の世界へ~ [RECHART]`)* | **FTR `11`** (`11.0`) | *(tidak ada `side` eksplisit; `particle: light`)* | **Custom:** `he4ven.jpg` (`1280×960` RGB JPG) | `2:01` (`121.49s`) | `MitsuneMuko` *(Jacket: `Aoi Tagami`)* | ***SOUND VOLTEX*** (`searchTags: sdvx`) | **BARU (Wave 2)**; **`>= 11.0` tanpa `side`**; `previewEnd: 5000`; `he4ven.jpg` perlu upscale `1080p`; `2.aff` bersih (`TimingPointDensityFactor: 2.0`, `1× zero_bpm_gt0`) |
+| 13 | `mope.destruction_321.arcpkg` | `destruction 3,2,1` | **DESTRUCTION 3,2,1** — `Normal1zer vs. Broken Nerdz` *(alias: `APOLLØ Destroyer [γ]...`)* | **BYD `13`** (`13.4`) + **`狂` `32.1`** + **`蔵` `32.1`** | `1 (Conflict)` (`track: tempestissimo`) | **Custom:** `destruction321.jpg` (`541×406` RGB JPG) | `2:39` (`159.11s`) | `M.O.P.E vs. pMEo.(Frowre)` *(Jacket: `rN`)* | ***Phigros*** (`destruction321` di server) | **BARU (Wave 2)** — **MERGE kandidat ke server `destruction321`** (`corr 0.8163 @ +4ms`); `2× angley` float (`× 10`), `167× SC` (`groupalpha`, typo `enwidenlane`, 5-arg `trackhide/show`), aset arsip low-res (`369×369`, `541×406`) |
+| 14 | `mope.tsuimochi.arcpkg` | `tsuimochi` | **終望** *(Shūbō)* — `Fl00t` *(alias: `壊滅的な。`)* | FTR `9` (`9.38` $\to$ `9.4`) | `1 (Conflict)` | **Custom:** `tsuimochi.png` (**`492×369` PNG RGBA**, `<480p`) | `2:20` (`140.08s`) | `pMEo.(Frowre)` *(Jacket: `-`)* | ***Indie / DanceRail3*** (`single`) | **BARU (Wave 2)**; audio **`-17.7 dB`** sangat pelan; BG `492×369` RGBA sangat kecil; jacket `1022×1026` non-square 4px; `2.aff` bersih (`offset: 320`, `4× zero_arc_pure`) |
+| 15 | `noitacretla.supernova.arcpkg` | `supernova` | **SUPERNOVA** — `Kyotsugyon` *(HTML `<color>` tags di `.arcproj`)* | `0.aff` **`7`** (`7.0`), `1.aff` **`9+`** (`9.75`), **`2.aff` `11+` (`11.75`)**, **`3.aff` Encore `13` (`13.35`)** | `1 (Conflict)` | **Custom:** `supernova_bigimagesize.png` (`2560×1920` RGBA, `4` salinan identik `SHA 04ae53f4`) | `3:33` (`213.04s`) | `NOITACRETLA` *(Jacket: `Lumbud84 & AriaL`)* | ***vivid/stasis*** (`supernova` di server) | **BARU (Wave 2)** — **MERGE kandidat ke server `supernova`** (`corr 0.9580 @ +4.9ms`); **`>= 11.0`**; `<color=#...>` rich-text wajib strip; `3.aff` ada `tg max=miss...`, `trackdisplay(302,0)` (`>255`), `9× groupalpha`; jacket `500×500` |
 | 1b | `Chronophobia-...zip` :: `Chronophobia/old ver/yryryr.chronophobiaold.arcpkg` | `chronophobiaold` | **Chronophobia** — `xi vs かねこちはる` | BYD `?` (`11.8`) | `1 (Conflict)` (`track: arcana`) | **Custom:** `bg.jpg` (`1000×750` RGB JPG, identik `1a`) | `2:36` (`156.03s`) | `yr:yr:yr` *(Jacket: `-`)* | ***In Falsus*** | **Versi Lama** (`178` baris beda vs `1a`, `cro.ogg` identik SHA `d7826671d8fd`), **punya jacket `2000×2000`!** |
 | 2 | `Emma-...zip` :: `Emma/yryryr.emma.arcpkg` | `emma` | **Emma** — `BlackY feat. Risa Yuzuki` | ETR `10+` (`10.9`) | `1 (Conflict)` | **Custom:** `bgbgbg.jpg` (`1000×750` RGB JPG) | `2:07` (`126.77s`) | `yryryr` *(Jacket: `-`)* | ***Taiko no Tatsujin*** (`taiko`) | **MERGE ke server `emma`** (`4.aff`, **wajib `audioOverride: true`**); jacket **`454×453`** PNG RGBA; `24× zero_arc_at` |
 | 3 | `Factorder(BYD)-...zip` :: `Factorder(BYD)/yryryr.factorder.arcpkg` | `factorder` | **Factorder** — `瀬名 feat. 梨雛` | BYD `10` (`10.5`) | `1 (Conflict)` (`track: arcana`) | **Custom:** `_Oei...jpg` (`1000×750` RGB JPG) | `2:25` (`144.83s`) | `yryryr` *(Jacket: `KUREHA`)* | ***Arcaea*** (*4th Contest / Extant Anima*) | Jacket PNG RGB (`1254×1254`); BG `<1080p`; `6× tg_eq` (`name`), `48× zero_arc_at`; custom `colors` |
@@ -33,15 +46,19 @@
 | 9 | `Nbatam4.MARENOIA.arcpkg` | `MARENOIA` | **MARENOIA** — `LeaF` *(alias: `efialtis`)* | PST `4` (`4.0`), PRS `6` (`6.0`), FTR `9` (`9.0`) | *(no explicit `side`; `note/particle/accent: conflict, track: tempestissimo`)* | **Custom:** `malefisole.jpg` (`1920×1440` RGB JPG) | `2:34` (`154.14s`) | `Nbatam4` *(Jacket: `Optie & Fiz`)* | ***BMS* (*MARENOL* counterpart)** | **Timestamp negatif `t < 0`** di `0/1/2.aff` (`-4000`, `arc(-3000,0)`) + `noclip` + `999999` + `1× zero_bpm_gt0` + `46× zero_arc_at`; jacket `500×500` |
 | 10 | `彩(Aya)-...zip` :: `彩(Aya)/yryryr.aya.arcpkg` | `aya` | **彩** *(Aya)* — `MisoilePunch♪` *(alias: `丫尺`)* | FTR `10+` (`10.9`) | `0 (Light)` | **Custom:** `file.png` (`1448×1086` PNG RGB) | `2:45` (`165.01s`) | `yryryr` *(Jacket: `-`)* | ***CYTUS II*** (`Rin`, `cytusii`) | BG PNG RGB `1448×1086` (upscale `1920×1440` + JPG); `38× zero_arc_at`, `12× zero_bpm_gt0` |
 
+*(Catatan: baris `1a`–`10` sudah selesai di-import di `v2.4.0`; fokus review kini pada baris **`11`–`15`** di atas.)*
+
 ---
 
-## 2. Analisis Duplikat, Merge ke Server & Kolisi Judul
+## 2. Analisis Duplikat, Merge ke Server & Kolisi Judul (Wave 1 + Wave 2)
 
 ### A. Penambahan Slot Difficulty ke Lagu Eksisting di Server
 | Target Lagu Server | Slot Eksisting Server | Tambahan dari Batch 12 | Verifikasi Audio PCM & Rekomendasi |
 |---|---|---|---|
-| **`emma`** (*Emma*, `BlackY feat. Risa Yuzuki`, pack `taiko`, `bg: prelude_conflict`, `side: 1`) | Dummy `[0, 1].aff` + **FTR `11+` (`11.7`)** oleh `AuRousKiNN` (`2.aff`) | **`Emma/yryryr.emma.arcpkg`** $\to$ **ETR `10+` (`10.9`)** oleh `yryryr` (`4.aff`, `offset: -135`) | Audio arsip (`126.77s`, `48 kHz`, SHA `acc336b47aeb`, `-11.0 dB`) **berbeda master/cut** dengan `emma/base.ogg` server (`132.63s`, `-10.8 dB`, **korelasi PCM max hanya `0.17 @ -160 ms`**). **Wajib gabung memakai `audioOverride: true`** (`4.ogg` + `4_preview.ogg` dengan **Patch 50**). |
-| **`endtime`** (*End Time*, `Cres.`, pack `single`, `bg: endtime`, `side: 1`) | Dummy **`[0, 1, 2].aff` (`rating: 0`)** + **BYD `10+` (`10.5`)** oleh `Xitryne` (`3.aff`) | **`Nbatam4.EndTime.arcpkg`** $\to$ **PST `2.5` (`0.aff`), PRS `6.5` (`1.aff`), FTR `9.1` (`2.aff`)** oleh `Nbatam4` | Audio arsip (`137.99s`, `-10.6 dB`, `44.1 kHz`) berbeda sinkronisasi dengan `endtime/base.ogg` server (`138.67s`, `-11.0 dB`, **korelasi PCM max hanya `0.232 @ -720 ms`**). **Perhatian:** Native client (`libcocos2dcpp.so`) **hanya mendukung `audioOverride` pada slot `3` & `4`**, tidak pada slot `0/1/2`!<br>**Opsi penanganan (pilih saat konfirmasi):**<br>1. **Tukar pemilik `base.ogg` (Direkomendasikan bila audio sama hanya beda cut):** Gunakan `End_Time_KLICKAUD.ogg` sebagai `base.ogg` (cocok langsung untuk `[0, 1, 2].aff`), lalu pindahkan `endtime/base.ogg` lama ke **`3.ogg` (`3_preview.ogg`) dengan `"audioOverride": true`** pada slot BYD `3` `Xitryne` (seperti `rabbitintheblackroom`/`grievouslady`!) **ATAU** geser offset `3.aff`/`0-2.aff` bila tempo identik.<br>2. **Pisah Song ID baru** (mis. `endtime_nbatam4`) jika kedua versi audio memang berbeda aransemen/cut. |
+| **`emma`** *(Wave 1 — SUDAH MERGE)* | Dummy `[0, 1].aff` + FTR `11.7` (`AuRousKiNN`) | `Emma/yryryr.emma.arcpkg` $\to$ **ETR `10.9`** (`4.aff`) | Selesai (`v2.4.0`): `audioOverride: true` (`4.ogg` + `4_preview.ogg`). |
+| **`endtime`** *(Wave 1 — SUDAH MERGE)* | Dummy `[0,1,2]` + BYD `10.5` (`Xitryne`) | `Nbatam4.EndTime` $\to$ **PST `2.5` / PRS `6.5` / FTR `9.1`** | Selesai (`v2.4.0`): swap `base.ogg` & pindahkan `Xitryne` ke `3.ogg` (`audioOverride: true`). |
+| **`destruction321`** *(Wave 2 — BELUM MERGE)* (`phigros`, `bg: destruction321`, `side: 1`) | Dummy `[0, 1].aff` + **FTR `11.5`** (`2.aff`, `AMORGZ, RED, REM`) | **`mope.destruction_321.arcpkg`** $\to$ **`3.aff` BYD `13.4`** *(serta opsional `狂.aff` / `蔵.aff` `32.1`)* | Audio arsip (`159.11s`, `-12.9 dB`) vs `destruction321/base.ogg` (`159.10s`, `-9.9 dB`) identik dengan **korelasi PCM max `0.8163 @ +4.0 ms`**. Slot `3` (BYD) & `4` (ETR) masih kosong: dapat langsung merge `3.aff` ke slot `3` (`base.ogg` bersama + sesuaikan offset `+4ms`, atau `3.ogg` override). Konfirmasi apakah `13.4` dipertahankan / di-cap ke `12+`, dan apakah `狂.aff`/`蔵.aff` perlu masuk slot `4` (ETR) atau diabaikan. |
+| **`supernova`** *(Wave 2 — BELUM MERGE)* (`vstasis`, `bg: supernova`, `side: 1`, `© Hajime`) | Dummy **`[0, 1, 2].aff` (`rating: 0`)** + **BYD `12.3`** (`3.aff`, `Cycle Count:8266`) | **`noitacretla.supernova.arcpkg`** $\to$ **`0.aff` `7.0`, `1.aff` `9.75` (`9.8`), `2.aff` `11.75` (`11.8`), `3.aff` Encore `13.35`** | Audio arsip (`213.04s`, `-11.2 dB`) vs `supernova/base.ogg` (`213.04s`, `-10.3 dB`) identik dengan **korelasi PCM max `0.9580 @ +4.9 ms`**. Karena slot `[0, 1, 2]` di server masih **dummy**, `[0, 1, 2].aff` cocok langsung mengisi PST `7.0`, PRS `9.8`, FTR `11.8` sambil tetap menjaga **`3.aff` BYD `12.3`** eksisting, sedangkan **`Encore 13.35`** (`3.aff` dari arsip) dapat dialihkan ke slot **`4` (ETR)** *(atau konfirmasi jika mengganti slot `3`)*. |
 
 ### B. Kolisi Judul (BUKAN Duplikat)
 - **`Nbatam4.Evanescent.arcpkg` vs Server `evanescent`:**
@@ -73,6 +90,18 @@
 2. **Remap Nama File Chart `Mémoire`:** Arsip menuliskan `Beyond 11` (`11.4`) pada `.arcproj`, namun menyimpan file sebagai `2.aff`. Saat import sebagai BYD, salin menjadi **`3.aff`** dan buat placeholder `0/1/2.aff`.
 3. **Placeholder `[0, 1, 2].aff` Wajib:** `Factorder`, `MARENYX`, `Mémoire`, dan `Chronophobia` memerlukan dummy `0/1/2.aff`; `彩 (Aya)` memerlukan dummy `0/1.aff`; sementara `Evanescent (LeaF)` (`[0, 1, 2, 4].aff`), `Cold Sea` (`[0, 1, 2, 3].aff`), dan `MARENOIA` (`[0, 1, 2].aff`) tidak butuh dummy tambahan.
 
+- **Wave 2 (`5` arsip baru):**
+  - **`mitsunemuko.greycity`**: FTR `10.9` $\to$ `rating: 10, ratingPlus: true` (`>= .7` di Lv. `10`). Perlu dummy `0/1.aff`.
+  - **`mitsunemuko.he4ven`**: FTR `11.0` $\to$ `rating: 11, ratingPlus: false` (`< .8` di Lv. `11`). Perlu dummy `0/1.aff`.
+  - **`mope.destruction_321`**: `3.aff` `13.4` (`BYD`) + `狂.aff`/`蔵.aff` `32.1` (`Chart Lab`) $\to$ **Konfirmasi**: apakah dibiarkan `13.4` (`rating: 13`) atau dinormalisasi ke `12+`/`12.x` (`<13`) sesuai batas standar server; dan `狂.aff` vs `蔵.aff` jika masuk slot `4` (`ETR`).
+  - **`mope.tsuimochi`**: FTR `9.38` $\to$ dibulatkan **`9.4`** (`rating: 9, ratingPlus: false`). Perlu dummy `0/1.aff`.
+  - **`noitacretla.supernova`**:
+    - `0.aff` `7.0` $\to$ `rating: 7, ratingPlus: false`
+    - `1.aff` `9.75` $\to$ **`9.8`** (`rating: 9, ratingPlus: true`)
+    - `2.aff` **`11.75`** $\to$ **`11.8`** (**`ratingPlus: true`** karena `>= .8` di Lv. `11`, `legacy11` opsional)
+    - `3.aff` **`13.35`** $\to$ **`13.4`** (`rating: 13` atau disesuaikan jika di-cap; **rekomendasi masuk slot `4` ETR** jika BYD `3.aff` `Cycle Count:8266` dipertahankan!)
+    - **Strip tag `<color=#...>`** dari `title`, `composer`, `charter`, `difficulty`, `alias` di `project.arcproj`.
+
 ### B. Pelanggaran & Anomali `.aff` / `.lua` / `.sc.json` (`Check 3, 4, 6`)
 | Lagu & File | Anomali Terdeteksi | Penanganan Wajib Saat Import (`celest-audit --fix` + Normalisasi) |
 |---|---|---|
@@ -85,7 +114,12 @@
 | **`Nbatam4.EndTime` (`0..2.aff`)** | - **`19× zero_arc_at`** (`1.aff: 2`, `2.aff: 17`)<br>- **`min_t = -2001`**: `timing(-2001,180.00)` di `0/1/2.aff` & `timing(-2000,90.00)` di `0/2.aff` (**timestamp negatif!**)<br>- `1× tg_eq` (`1.aff`: `arcresolution=1.5`) | - **`--fix` / normalisasi wajib** pada `timing(-2001)` & `timing(-2000)` (`t < 0` dilarang pada native `AffParser` / `Check 3`)<br>- Strip `arcresolution=1.5`, perpanjang `19× zero_arc_at` $\to$ `+1 ms` |
 | **`Nbatam4.Evanescent` (`0,1,2,4.aff`)** | - **`45× zero_arc_at`** (`1.aff: 1`, `4.aff: 44`) | - Perpanjang `45× zero_arc_at` $\to$ `+1 ms` (`0.aff` & `2.aff` sudah bersih) |
 | **`彩 (Aya)` (`2.aff`)** | - **`38× zero_arc_at`**, `12× zero_bpm_gt0`, `2.sc.json` | - Perpanjang `38× zero_arc_at` $\to$ `+1 ms`, pertahankan `0.00` BPM `t>0`, hapus `2.sc.json` |
-| **`Emma` (`4.aff`)** | - **`24× zero_arc_at`** | - Perpanjang `24× zero_arc_at` $\to$ `+1 ms` |
+| **`Emma` (`4.aff`)** | - **`24× zero_arc_at`** | - *(Selesai `v2.4.0`)* Perpanjang `24× zero_arc_at` $\to$ `+1 ms` |
+| **`mitsunemuko.greycity` (`2.aff`)** *(Wave 2)* | - **`13× SC non-native`** (`bgcreate`, `bgsetlayer`, `bgshow`, `bghide`) | - Strip seluruh `13×` SC ArcCreate non-native (`bg*`); `69× zero_arc_pure` tetap dipertahankan |
+| **`mitsunemuko.he4ven` (`2.aff`)** *(Wave 2)* | - `1× zero_bpm_gt0` (visual stop), `22× zero_arc_pure`, `TimingPointDensityFactor:2.0` | - Sudah bersih dan kompatibel native `v1.9.3+` (tidak ada pelanggaran fatal) |
+| **`mope.destruction_321` (`3.aff`, `狂.aff`, `蔵.aff`)** *(Wave 2)* | - **`2× tg_eq`**: `angley=-10.00`, `angley=10.00` (derajat float)<br>- **`167× SC`** per file: `groupalpha` non-native, **typo `enwidenlane`** (kurang `s`), serta `trackhide(100,0,1)` / `trackshow(100,0,1)` 5-argumen + `*.sc.json`<br>- `5× camera()`, `3× neg_bpm`, `~150× zero_arc_pure` | - Skalakan `angley` $\times 10 \to$ **`angley-100` & `angley100`** (`0.1°` native)<br>- Strip `groupalpha` & argumen ekstra `trackhide/show`, perbaiki `enwidenlane` $\to$ `enwidenlanes`, hapus `*.sc.json` |
+| **`mope.tsuimochi` (`2.aff`)** *(Wave 2)* | - `timing(0,78.00,9999.00);`, `timing(1,52.00,99999.00);`, `4× zero_arc_pure`, `AudioOffset:320` | - Sudah valid native; pertahankan beatline `9999.00`/`99999.00` |
+| **`noitacretla.supernova` (`0..3.aff`)** *(Wave 2)* | - **`3.aff`**: `timinggroup(max=miss,perfect=miss,good=miss,miss=max){` (**`tg_eq` + `tg_comma`** fatal di Arcaea!), **`scenecontrol(208921,trackdisplay,302,0)`** (`> 255`), `9× groupalpha`<br>- **`2.aff`**: `9× groupalpha`, `175× zero_arc_pure` | - Strip atribut non-native `max=miss...` $\to$ **`timinggroup(){`** (`tg_comma` hilang otomatis)<br>- Normalisasi `trackdisplay` `302` (clamp/review `0..255`), strip `groupalpha` di `2.aff` & `3.aff` |
 
 ---
 
@@ -94,10 +128,13 @@
 ### A. Jacket yang Memerlukan Resize / Upscale / Konversi Format
 Standar server wajib 4 file JPEG RGB per lagu (`base.jpg` `512×512`, `base_256.jpg` `256×256`, `1080_base.jpg` `768×768`, `1080_base_256.jpg` `384×384`):
 - **Wajib Swin2SR 4× Upscale (`< 512px`):**
-  - `Nbatam4.Evanescent`: `IMG_2468.jpg` **`384×384`** (`45.8 KB`) $\to$ wajib Swin2SR 4×.
-  - `Emma`: `ja.png` **`454×453`** (**PNG RGBA**, non-square 1px) $\to$ jika tidak memakai jacket eksisting `emma` server, crop persegi & Swin2SR 4× (`jacketOverride: true` untuk ETR).
-  - `Nbatam4.MARENOIA`: `IMG_2445.jpg` **`500×500`** (`45.5 KB`) $\to$ upscale ke `768×768` (atau Swin2SR 4× agar tajam).
-  - `Chronophobia` (`chronophobi4`): jacket di arsip baru hanya `500×500`, **gunakan `old ver/base.jpg` `2000×2000` (`1072.9 KB`)** sehingga tidak perlu upscale!
+  - *(Wave 1 selesai)* `Nbatam4.Evanescent` (`384×384`), `Emma` (`454×453`), `Nbatam4.MARENOIA` (`500×500`), `Chronophobia` (pakai `old ver` `2000×2000`).
+  - *(Wave 2)* **`mope.destruction_321`**: `base.jpg` **`369×369`** (`28.3 KB`) — jika digabung ke `destruction321`, disarankan pakai jacket HD server `destruction321` yang sudah ada.
+  - *(Wave 2)* **`noitacretla.supernova`**: `base.jpg` **`500×500`** (`86.3 KB`) — jika digabung ke `supernova`, disarankan pakai jacket HD server `supernova` eksisting (`AriaL`), atau Swin2SR 4× bila memakai `jacketOverride`.
+- **Wajib Crop Persegi / Downscale Standar (`>= 676px`):**
+  - *(Wave 2)* **`mope.tsuimochi`**: `base.jpg` (`1022×1026` RGB JPG, selisih 4px non-square) $\to$ center-crop `1022×1022` lalu generate 4 ukuran JPEG RGB.
+  - *(Wave 2)* **`mitsunemuko.greycity`**: `base.jpg` (`700×700` RGB JPG) $\to$ resize 4 ukuran standar (`768` Lanczos + downscale).
+  - *(Wave 2)* **`mitsunemuko.he4ven`**: `base.jpg` (`676×676` RGB JPG) $\to$ resize 4 ukuran standar (`768` + downscale).
 - **Wajib Konversi `PNG` $\to$ `JPEG RGB`:**
   - `Jotar069.memoire`: `image.png` (`1081×1079` **PNG RGBA**, selisih 2px non-square) $\to$ center crop `1079×1079` + konversi JPEG RGB.
   - `Factorder(BYD)`: `file_...png` (`1254×1254` **PNG RGB**) $\to$ konversi JPEG RGB.
@@ -109,30 +146,27 @@ Standar server wajib 4 file JPEG RGB per lagu (`base.jpg` `512×512`, `base_256.
 
 ### B. Background (`arccreate_*` Substitusi, `PNG` $\to$ `JPG`, & Upscale `1080p`)
 1. **Substitusi `arccreate_*` $\to$ Vanilla APK (`Check 2`):**
-   - `Jotar069.memoire`: `arccreate_eden_light.jpg` $\to$ **`eden_light`** (dengan `bg_inverse: eden_conflict`) *(atau konfirmasi jika ingin BG lain karena `>= 11.0`)*.
-2. **Custom BG Perlu Upscale ke `1920×1440` &/atau Konversi `PNG` $\to$ `RGB JPG`:**
-   - `Chronophobia`: `bg.jpg` (`1000×750` RGB JPG) $\to$ **upscale `1920×1440`** menjadi **`chronophobia.jpg`**.
-   - `Factorder(BYD)`: `_Oei...jpg` (`1000×750` RGB JPG) $\to$ **upscale `1920×1440`** menjadi **`factorder.jpg`**.
-   - `Emma`: `bgbgbg.jpg` (`1000×750` RGB JPG) — jika digabung ke server `emma`, tetap gunakan BG server **`prelude_conflict`** *(atau `bgbgbg.jpg` di-upscale khusus jika diinginkan)*.
-   - `Nbatam4.EndTime`: `bloom_light.jpg` (`1280×960` RGB JPG; tidak ada di APK vanilla) — jika digabung ke `endtime`, tetap gunakan BG server **`endtime`** *(atau upscale ke `1920×1440` bila dipisah lagu baru)*.
-   - `彩 (Aya)`: `file.png` (`1448×1086` **PNG RGB**) $\to$ **upscale `1920×1440` + JPEG RGB** menjadi **`aya.jpg`**.
-   - `Nbatam4.Evanescent`: `nisemono_light.png` (`1920×1440` **PNG RGBA**, `3.29 MB`) $\to$ konversi JPEG RGB menjadi **`evanescent_leaf.jpg`** *(atau `nisemono_light.jpg`)*.
-   - `Nbatam4.Cold_Sea`: `arccreate_lephon-djruslan4ic.png` (`1920×1440` **PNG RGBA**) & `arccreate-blender_beyond_light.jpg` (`1920×1440` RGB JPG) $\to$ konversi PNG ke JPEG RGB **`coldsea.jpg`** (atau pakai vanilla `lephon` / `blender_beyond` — catat slot 3 INS memakai `arccreate-blender_beyond_light.jpg`).
-   - `MARENYX(INS)`: `base.jpg` (`1920×1440` RGB JPG) $\to$ **rename wajib** menjadi **`marenyx.jpg`** (karena nama `base.jpg` akan bertabrakan di `assets/img/bg/1080/`!).
-   - `Nbatam4.MARENOIA`: `malefisole.jpg` (`1920×1440` RGB JPG, `847 KB`) $\to$ sudah `1080p` RGB JPG (`marenoia.jpg` / `malefisole.jpg`).
+   - *(Wave 1)* `Jotar069.memoire`: `arccreate_eden_light.jpg` $\to$ **`eden_light`** (`bg_inverse: eden_conflict`).
+   - *(Wave 2)* **`mitsunemuko.greycity`**: `arccreate_yugamu.jpg` $\to$ ada di APK vanilla sebagai **`yugamu`** *(atau konfirmasi jika memakai **`sdvx_conflict` / `sdvx_light`** untuk konsistensi pack `sdvx`)*.
+2. **Custom BG Wave 2 Perlu Upscale ke `1920×1440` &/atau Merge Reuse:**
+   - **`mitsunemuko.he4ven`**: `he4ven.jpg` (`1280×960` RGB JPG, `913 KB`; BG bertema SDVX prism cyan/magenta) $\to$ upscale **`1920×1440`** (`he4ven.jpg`) *(atau konfirmasi pakai `sdvx_light` / `sdvx_conflict`)*.
+   - **`mope.tsuimochi`**: `tsuimochi.png` (**`492×369` PNG RGBA**, sangat rendah!) $\to$ wajib **Swin2SR 4× upscale** ke `1920×1440` + konversi RGB JPG (`tsuimochi.jpg`), *atau* konfirmasi ganti ke `single_conflict` / BG custom lain.
+   - **`mope.destruction_321`**: `destruction321.jpg` arsip hanya `541×406` — jika digabung ke **`destruction321`**, **pertahankan `destruction321.jpg` `1920×1440` yang sudah ada di server**.
+   - **`noitacretla.supernova`**: `supernova_bigimagesize.png` (`2560×1920` RGBA, `4` salinan duplikat) — jika digabung ke **`supernova`**, **pertahankan BG `supernova.jpg` server** atau ekspor `1920×1440` RGB JPG (`< 1 MB` vs PNG `4.9 MB`).
 
 ### C. Konfirmasi Wajib Chart `Rating >= 11.0` (`AGENTS.md` Check 2)
 | Lagu | CC & Diff | BG / Track / `side` di Arsip | Poin Konfirmasi ke Pengguna |
 |---|---|---|---|
-| **Chronophobia** (`chronophobi4`) | `11.9` BYD (`11+`, `ratingPlus: true`) | Custom `bg.jpg` (`1000×750`), `side: 1`, `track: arcana` | Konfirmasi: gunakan chart `chronophobi4` (`11.9`) + jacket `2000×2000` dari `old ver`, pack **`infalsus`** (karena lagu resmi *In Falsus*), dan upscale `bg.jpg` $\to$ `chronophobia.jpg`? *(Sekaligus apakah masuk `chapter1_tokonagi.json` Step 65–68?)* |
-| **MARENYX** (`mareins`) | `11.4` **Inscribed `11`** (`3.aff`, `legacy11: true, ratingClassAlias: 1`) | Custom `base.jpg` (`1920×1440`), `side: 1` | Konfirmasi: rename `base.jpg` $\to$ `marenyx.jpg`, pack (**`single`** vs **`base`**), serta apakah custom `arc`/`trace` colors dipertahankan / normalisasi vanilla? |
-| **Mémoire** (`Jotar069.memoire`) | `11.4` **BYD `11`** (`ratingPlus: false`, perlu remap `2.aff` $\to$ `3.aff`) | **Tidak ada `side` eksplisit** di `.arcproj` (`colorless` particle/track) + **`arccreate_eden_light.jpg`** | **Wajib konfirmasi:** `side` (`2` Colorless vs `0` Light), BG (**`eden_light`** / `eden_conflict` vs custom lain), dan pack (**`single`** vs lainnya). |
+| **HE4VEN ～天国へようこそ～** (`mitsunemuko.he4ven`) | `11.0` FTR (`11`, `ratingPlus: false`) | **Tidak ada `side` eksplisit** (`particle: light`) + custom `he4ven.jpg` (`1280×960`) | **Wajib konfirmasi (`>= 11.0` tanpa `side`):** `side` (**`0` Light** vs **`1` Conflict**), pack (**`sdvx`**), dan BG (**`he4ven.jpg`** upscale `1920×1440` vs **`sdvx_light`/`sdvx_conflict`**). |
+| **DESTRUCTION 3,2,1** (`mope.destruction_321`) | `13.4` BYD + `32.1` `狂`/`蔵` | `side: 1`, `track: tempestissimo`, `destruction321.jpg` (`541×406`) | **Wajib konfirmasi merge:** gabung ke `destruction321` (`phigros`, BG server `destruction321`), batas rating `3.aff` (`13.4` vs `12+`), & apakah `狂`/`蔵` dipakai di slot `4`? |
+| **SUPERNOVA** (`noitacretla.supernova`) | `2.aff` **`11.75` (`11+`)**, `3.aff` **`13.35`** (+ `0/1.aff` `7.0/9.75`) | `side: 1`, `supernova_bigimagesize.png` (`2560×1920`) | **Wajib konfirmasi merge:** isi `[0,1,2].aff` (`7.0 / 9.8 / 11.8`) pada `supernova` (`vstasis`), simpan `Encore 13.35` di **`4.aff` (ETR)** agar BYD `12.3` `Cycle Count:8266` tetap utuh (atau cap rating `13`), serta pertahankan BG `supernova` server? |
+| *(Wave 1 selesai)* `Chronophobia`, `MARENYX`, `Mémoire` | `11.9` / `11.4` / `11.4` | Selesai di-import di `v2.4.0` | Sudah terkonfirmasi & aktif di `arcelest_2.4.0_release.apk`. |
 
 ---
 
 ## 5. Audit Audio: Loudness & Rekomendasi Jendela `preview.ogg` (`15–25s`)
 
-Seluruh 10 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan dipotong dari `base.ogg` (`15–25s` dengan fade-in/out 1.5s) saat import:
+Seluruh 15 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan dipotong dari `base.ogg` (`15–25s` dengan fade-in/out 1.5s) saat import:
 
 | Lagu | Durasi | `mean_db` | `audioPreview` Arsip | Status Preview & Rekomendasi |
 |---|---:|---:|---|---|
@@ -145,21 +179,26 @@ Seluruh 10 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan 
 | **Chronophobia** (`chronophobi4`) | `156.03s` | `-9.4 dB` *(Lv. 11.9)* | `80658–106200` (**`25.5s`** `> 25s`) | Pertimbangkan boost ringan `+1 dB` (Lv. 11.9); potong preview ke **`80658–100658` (`20.0s`)** |
 | **彩 (Aya)** (`aya`) | `165.01s` | `-8.7 dB` | `70588–93177` (`22.6s`) | Jendela **`70588–93177` (`22.6s`)** valid |
 | **Mémoire** (`Jotar069.memoire`) | `153.72s` | `-8.3 dB` | `22911–55244` (**`32.3s`** `> 25s`) | Wajib potong preview ke **`23281–43281` (`20.0s`)** |
-| **MARENOIA** (`Nbatam4`) | `154.14s` | `-7.8 dB` | `64852–84861` (`20.0s`) | Audio sudah cukup keras; jendela **`64852–84861` (`20.0s`)** valid |
+| **MARENOIA** (`Nbatam4`) | `154.14s` | `-7.8 dB` | `64852–84861` (`20.0s`) | *(Selesai `v2.4.0`)* Audio sudah cukup keras; jendela `64852–84861` valid |
+| **終望 (`tsuimochi`)** *(Wave 2)* | `140.08s` | **`-17.7 dB`** *(Sangat Pelan!)* | `89134–114070` (`24.9s`) | **WAJIB boost `+6.5 s/d +8.0 dB` + peak limiter**; `89134–114070` valid (puncak RMS `93559–113559`) |
+| **DESTRUCTION 3,2,1** (`mope`) *(Wave 2)* | `159.11s` | **`-12.9 dB`** *(Server `-9.9 dB`)* | `103703–117471` (`13.8s`) | **Pakai `base.ogg` server** (`-9.9 dB`, `+4 ms` lag) agar tidak perlu `audioOverride`, atau boost `+3 dB` bila override `3.ogg` (`13.8s < 15s`, puncak RMS `15778–35778`) |
+| **Achromatic City** (`greycity`) *(Wave 2)* | `123.98s` | `-11.7 dB` | `previewEnd: 5000` *(kosong `previewStart`!)* | Disarankan boost ringan `+1..1.5 dB`; jendela `preview.ogg` otomatis **`95538–115538` (`20.0s`)** |
+| **HE4VEN ～天国へようこそ～** (`he4ven`) *(Wave 2)* | `121.49s` | `-11.4 dB` | `previewEnd: 5000` *(kosong `previewStart`!)* | Disarankan boost `+1.5..2 dB` (Lv. `11.0`); jendela `preview.ogg` otomatis **`30083–50083` (`20.0s`)** |
+| **SUPERNOVA** (`noitacretla`) *(Wave 2)* | `213.04s` | `-11.2 dB` *(Server `-10.3 dB`)* | `146510–182404` (**`35.9s`** `> 25s`) | **Pakai `base.ogg` server** (`-10.3 dB`, `+4.9 ms` lag, `corr=0.9580`) + potong preview ke `147191–167191` (`20.0s`) |
 
 ---
 
-## 6. Usulan Pemetaan Awal Batch 12 (Menunggu Konfirmasi User)
+## 6. Status Akhir Wave 1 (`v2.4.0`) & Usulan Pemetaan Wave 2 (Menunggu Konfirmasi User)
 
-| Song ID Usulan | Pack (`set`) Usulan | Slot Diff & CC | `side` | BG / `bg_inverse` Usulan | Hal yang Perlu Dikonfirmasi |
+### Wave 1 — Selesai Di-import (`v2.4.0` / `arcelest_2.4.0_release.apk`)
+- `chronophobia` (`infalsus`), `memoire` (`infalsus`), `coldsea` (`infalsus`), `factorder` (`anima`), `marenyx` (`nextstage`), `emma` (`taiko` merge `[4]`), `endtime` (`single` merge `[0,1,2]` + `bloom_light`/`bloom_conflict`), `evanescent_leaf` (`single`, `nisemono_light`/`nisemono_conflict`), `marenoia` (`single`, `side: 4`, `malefisole` + `marenol`/`marenolfinal`), `aya` (`cytusii`), plus restriksi `chapter1_tokonagi.json`.
+
+### Wave 2 — Selesai Di-import (`v2.4.1` / `arcelest_2.4.1_release.apk`)
+
+| Song ID | Pack (`set`) | Slot Diff & CC | `side` | BG / `bg_inverse` | Keputusan Terapan (`v2.4.1`) |
 |---|---|---|---|---|---|
-| **`chronophobia`** | **`infalsus`** | **`3.aff` BYD `11+` (`11.9`)** *(+ dummy `0/1/2`)* | `1` *(Conflict)* | Custom **`chronophobia.jpg`** (`1920×1440` upscale) | Gunakan `chronophobi4` + jacket `2000×2000` `old ver`, pack `infalsus`, `zero_bpm` `t=0` $\to$ `225.00`, & apakah ditambah ke `chapter1_tokonagi.json`? |
-| **`coldsea`** | **`infalsus`** | **`0.aff` `5.5` / `1.aff` `7.8` (`7+`) / `2.aff` `9.8` (`9+`) / `3.aff` `10.8` (`10+`, INS `alias=1`)** | `2` *(Colorless)* | Custom **`coldsea.jpg`** (`1920×1440`) *(slot 3 opsional `arccreate-blender_beyond_light`)* | Pack (`infalsus` vs `single`), BG slot `0–2` vs `3`, & `jacketOverride` slot `3` (`800×800`). |
-| **`emma`** *(merge)* | **`taiko`** *(eksisting)* | Tambah **`4.aff` ETR `10+` (`10.9`)** (`yryryr`) | `1` *(eksisting)* | **`prelude_conflict`** *(eksisting)* | Konfirmasi **`audioOverride: true`** (`4.ogg` + `4_preview.ogg`) + pakai jacket/BG eksisting `emma` vs `ja.png` (`jacketOverride`). |
-| **`endtime`** *(merge)* | **`single`** *(eksisting)* | Isi **`0/1/2.aff` (`2.5`/`6.5`/`9.1`)** + pertahankan **`3.aff` BYD `10.5`** (`Xitryne`) | `1` *(eksisting)* | **`endtime`** *(eksisting)* | Audio berbeda (`corr=0.232`): pilih tukar `base.ogg` ke `End_Time_KLICKAUD.ogg` + jadikan slot `3` `Xitryne` memakai **`audioOverride: true` (`3.ogg`)**, atau resync `offset`, atau ID terpisah (`endtime_nbatam4`)? |
-| **`factorder`** | **`single`** *(atau `base`?)* | **`3.aff` BYD `10.5`** *(+ dummy `0/1/2`)* | `1` *(Conflict)* | Custom **`factorder.jpg`** (`1920×1440` upscale) | Konfirmasi pack (`single`) & apakah dummy `0/1/2` tetap unrated (`rating: 0`). |
-| **`marenyx`** | **`single`** | **`3.aff` INS `11` (`11.4`, `legacy11: true, alias: 1`)** *(+ dummy `0/1/2`)* | `1` *(Conflict)* | Custom **`marenyx.jpg`** (`1920×1440` dari `base.jpg`) | **Konfirmasi wajib `>= 11.0`**: pack (`single`), `Inscribed 11`, & BG `marenyx.jpg`. |
-| **`memoire`** | **`single`** | **`3.aff` BYD `11` (`11.4`)** *(remap dari `2.aff` + dummy `0/1/2`)* | `2` *(Colorless)* *(konfirmasi!)* | Vanilla **`eden_light`** / **`eden_conflict`** | **Konfirmasi wajib `>= 11.0`**: remap `2.aff` $\to$ `3.aff`, `side` (`2` vs `0`), pack (`single`), & BG `eden_light`. |
-| **`evanescent_leaf`** | **`single`** *(atau `phigros`?)* | **`0.aff` `3.5` / `1.aff` `5.5` / `2.aff` `8.4` / `4.aff` `9.5`** | `0` *(Light)* | Custom **`evanescent_leaf.jpg`** (`1920×1440` dari `nisemono_light.png`) | Konfirmasi Song ID baru (`evanescent_leaf` / `evanescentleaf`), pack, & Swin2SR 4× jacket (`384×384`). |
-| **`marenoia`** | **`single`** | **`0.aff` `4.0` / `1.aff` `6.0` / `2.aff` `9.0`** | `1` *(Conflict)* | Custom **`marenoia.jpg`** (`1920×1440` dari `malefisole.jpg`) | Konfirmasi penanganan note/timing `t < 0` (`-4000..-1` & `arc(-3000,0)`) serta pack (`single`). |
-| **`aya`** *(彩)* | **`cytusii`** | **`2.aff` FTR `10+` (`10.9`)** *(+ dummy `0/1`)* | `0` *(Light)* | Custom **`aya.jpg`** (`1920×1440` dari `file.png`) | Konfirmasi masuk pack **`cytusii`**. |
+| **`achromaticcity`** | **`sdvx`** | **`2.aff` FTR `10+` (`10.9`)** *(+ dummy `0/1`)* | `0` *(Light)* | Vanilla **`sdvx_light`** / **`sdvx_conflict`** | Sesuai instruksi user (`sdvx_light` + invers `sdvx_conflict`), preview `95538–115538`. |
+| **`he4ven`** | **`sdvx`** | **`2.aff` FTR `11` (`11.0`)** *(+ dummy `0/1`)* | `0` *(Light)* | Vanilla **`sdvx_light`** / **`sdvx_conflict`** | Sesuai instruksi user (`sdvx_light` + invers `sdvx_conflict`), audio `+1.90 dB`, preview `30083–50083`. |
+| **`destruction321`** *(merge)* | **`phigros`** *(eksisting)* | Tambah **`3.aff` BYD `13` (`13.4`)** di atas FTR `11.5` | `1` *(eksisting)* | **`destruction321`** *(eksisting server)* | Hanya `3.aff` BYD `13` (`13.4`), share `base.ogg` server (`AudioOffset +4ms`), `angley×10`, `enwidenlanes`. |
+| **`tsuimochi`** | **`single`** | **`2.aff` FTR `9` (`9.4`)** *(+ dummy `0/1`)* | `1` *(Conflict)* | **`bloom_conflict`** / **`bloom_light`** | Pakai BG **`bloom_conflict`** dari Wave 1 (+ invers `bloom_light`), audio boost `+6.50 dB`. |
+| **`supernova`** *(merge/reorder)* | **`vstasis`** *(eksisting)* | **`0.aff` `7.0` / `1.aff` `9.8` / `2.aff` `11.8` / `3.aff` Encore `13` (`13.3`) / `4.aff` ETR `12` (`12.3`)** | `1` *(eksisting)* | **`supernova`** *(eksisting server)* | BYD lama `12.3` dipindah ke `4.aff` (ETR), `Encore 13.3` masuk `3.aff`, share `base.ogg` (`+5ms`), strip `<color>`. |

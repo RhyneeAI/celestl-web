@@ -1206,7 +1206,7 @@ lalu profile dengan 4 play sungguhan menampilkan best play Extradimensional **13
 
 ## Mandatory Pre-Build Chart & Asset Integrity Workflow
 
-Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.0_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
+Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.1_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
 
 0. **Mandatory App Release Version Bump Rule**:
    - **Every change to `songs/`** (charts `.aff`, audio `.ogg`/`.wav`, jackets, backgrounds), **metadata** (`songlist`, `unlocks`, `packlist`), **and especially `lib` / APK patching** (`libcocos2dcpp.so`, `patch_arcaea.py`, manifest/resources) **MUST bump the app release version (`arcelest_<MAJOR.MINOR.PATCH>_release.apk`)**.
@@ -1240,7 +1240,7 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
    - Re-sync server cache: `from core.download import SongFileCache; SongFileCache.sync_all()`.
 
 6. **Official Original Chart Exemption & `anglex`/`angley` Scale (`0.1°`)**:
-   - Official charts in `OFFICIAL_CHART_DIFFS` (`deinosphainein` `[0..3]`, all 9 AF `2.aff` charts, and `[0..2]` of `aegleseeker`, `dualdoom`, `halcyon`, `odysseia`, `rabbitintheblackroom`, `trrricksters`, `tsukinimurakumo`, `vector`) are bypassed by `celest-audit` `.aff` rules (`test_03..test_05`) so their gimmicks stay verbatim; only ArcCreate `timinggroup(...)` header wrappers are adapted at import time (`=`, `,`, `anglex`/`angley` degrees $\times 10 \to$ `0.1°` integers).
+   - Official charts in `OFFICIAL_CHART_DIFFS` (`deinosphainein` `[0..3]`, all 9 AF `2.aff` charts, `[0..2]` of `aegleseeker`, `dualdoom`, `grievouslady`, `halcyon`, `odysseia`, `rabbitintheblackroom`, `trrricksters`, `tsukinimurakumo`, `vector`, and `[0, 1, 2, 4]` of `factorder`, `marenyx`) are bypassed by `celest-audit` `.aff` rules (`test_03..test_05`) so their gimmicks stay verbatim; only ArcCreate `timinggroup(...)` header wrappers are adapted at import time (`=`, `,`, `anglex`/`angley` degrees $\times 10 \to$ `0.1°` integers).
 
 7. **Automated Verification CLI**:
    ```bash
@@ -1251,17 +1251,17 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
 
    # Rebuild APK (always bump release version on songs/metadata/lib changes):
    cd /home/luhung/Documents/project/Celestl
-   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.0_release.apk
+   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.1_release.apk
 
    # Install without incremental error:
-   adb install -r --no-incremental arcelest_2.4.0_release.apk
+   adb install -r --no-incremental arcelest_2.4.1_release.apk
    ```
 
 ---
 
-## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.0`)
+## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.1`)
 
-- **Target Release**: **`arcelest_2.4.0_release.apk`** (Batch 12 import: 10 new/merged charts across `infalsus`, `anima`, `nextstage`, `taiko`, `cytusii`, and `single`, official `factorder` & `marenyx` chart unifications + pack reactivations, generated Conflict inverse BGs `bloom_conflict` & `nisemono_conflict`, shared `malefisole` BG on `marenoia`/`marenol`/`marenolfinal`, and `chapter1_tokonagi.json` restrictions on top of `v2.3.10`, `v2.3.9` BG polish, `v2.3.8` fixes, `v2.3.7` Patch 51 leaderboard cap, `v2.3.6` ETR `4.ogg` `_audio_4`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.1_release.apk`** (Batch 12 Wave 2 import: `destruction321` BYD `13.4` merge, `supernova` `[0..2]` + Encore `13.3` `[3]` + old BYD `12.3` moved to ETR `[4]`, `achromaticcity` & `he4ven` in `sdvx` with `sdvx_light`/`sdvx_conflict`, and `tsuimochi` in `single` with `bloom_conflict`/`bloom_light`, plus Lv.13 stats support, on top of `v2.4.0` Wave 1, `v2.3.10`, `v2.3.9` BG polish, `v2.3.8` fixes, `v2.3.7` Patch 51 leaderboard cap, `v2.3.6` ETR `4.ogg` `_audio_4`, and Practice Mod M1–M4).
 - **Full Specs & Rundown**: [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) | [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md)
 - **Progress Snapshot**:
   - **Phase 0 & Milestone 1 (`M1`)**: `[x]` Done (`M1.1`–`M1.5`) — Shared `PracticeState`/`UIState` (`0x01BFE700..`), `libfmodProvider.so` bridge (`0x05C000`) + `mainBGMGroup` capture + DSP delay scaling, `FMOD_DSP_TYPE_PITCHSHIFT` cascade, and `MusicTimer` scaling.
