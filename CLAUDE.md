@@ -1206,7 +1206,7 @@ lalu profile dengan 4 play sungguhan menampilkan best play Extradimensional **13
 
 ## Mandatory Pre-Build Chart & Asset Integrity Workflow
 
-Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.3_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
+Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.4_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
 
 0. **Mandatory App Release Version Bump Rule**:
    - **Every change to `songs/`** (charts `.aff`, audio `.ogg`/`.wav`, jackets, backgrounds), **metadata** (`songlist`, `unlocks`, `packlist`), **and especially `lib` / APK patching** (`libcocos2dcpp.so`, `patch_arcaea.py`, manifest/resources) **MUST bump the app release version (`arcelest_<MAJOR.MINOR.PATCH>_release.apk`)**.
@@ -1251,17 +1251,17 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
 
    # Rebuild APK (always bump release version on songs/metadata/lib changes):
    cd /home/luhung/Documents/project/Celestl
-   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.3_release.apk
+   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.4_release.apk
 
    # Install without incremental error:
-   adb install -r --no-incremental arcelest_2.4.3_release.apk
+   adb install -r --no-incremental arcelest_2.4.4_release.apk
    ```
 
 ---
 
-## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.3`)
+## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.4`)
 
-- **Target Release**: **`arcelest_2.4.3_release.apk`** (Replaced `chronophobia` jackets with colored `chronophobi4` artwork, updated `ascensiontoheaven` `bg` to `nisemono_light` & `chaoticsacredgod` to `nisemono_conflict`/`nisemono_light`, and removed `"track"` overrides on all `26` songs with `"bg_inverse"`, on top of `v2.4.2` Packlist fix + Batch 12 constants, `v2.4.1`, `v2.4.0`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.4_release.apk`** (Extended truncated `coldsea` `preview.ogg` from `1.02s` to a clean `24.00s` `[113103..137103]` clip via WAV decode with `songlist` `date` bump + live VPS sync, on top of `v2.4.3` `chronophobia` colored jacket / `nisemono` BGs / default `bg_inverse` tracks, `v2.4.2`, `v2.4.1`, `v2.4.0`, and Practice Mod M1–M4).
 - **Full Specs & Rundown**: [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) | [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md)
 - **Progress Snapshot**:
   - **Phase 0 & Milestone 1 (`M1`)**: `[x]` Done (`M1.1`–`M1.5`) — Shared `PracticeState`/`UIState` (`0x01BFE700..`), `libfmodProvider.so` bridge (`0x05C000`) + `mainBGMGroup` capture + DSP delay scaling, `FMOD_DSP_TYPE_PITCHSHIFT` cascade, and `MusicTimer` scaling.

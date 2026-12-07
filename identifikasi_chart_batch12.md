@@ -170,7 +170,7 @@ Seluruh 15 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan 
 
 | Lagu | Durasi | `mean_db` | `audioPreview` Arsip | Status Preview & Rekomendasi |
 |---|---:|---:|---|---|
-| **Cold Sea** (`Cold_Sea`) | `155.04s` | **`-13.1 dB`** *(Agak Pelan!)* | `113103–133103` (`20.0s`) | **Disarankan boost `+3 dB` + limiter**; jendela `113103–133103` (`20.0s`) valid (puncak RMS: `78256–98256`) |
+| **Cold Sea** (`Cold_Sea`) | `155.04s` | **`-13.1 dB`** *(Agak Pelan!)* | `113103–133103` (`20.0s`) | *(Selesai `v2.4.4`)* Diperpanjang ke **`113103–137103` (`24.0s`)** via decode WAV bersih (`songlist` `date` dibump) |
 | **Emma** (`yryryr.emma` ETR) | `126.77s` | `-11.0 dB` *(Lv. 10.9)* | `20180–47927` (**`27.7s`** `> 25s`) | Wajib `4.ogg` + `4_preview.ogg` (`audioOverride: true`, boost ringan `+1.5 dB`), potong preview ke **`39262–59262` (`20.0s`)** (atau `20180–40180`) |
 | **MARENYX** (`mareins`) | `165.08s` | `-10.6 dB` *(Lv. 11.4)* | `32615–50769` (`18.2s`) | Pertimbangkan boost `+1.5–2 dB` untuk boss/Lv.11+; `32615–50769` valid |
 | **End Time** (`Nbatam4`) | `137.99s` | `-10.6 dB` | `92666–112666` (`20.0s`) | Mengikuti strategi merge ke `endtime` (`base.ogg` vs `3.ogg` override) |

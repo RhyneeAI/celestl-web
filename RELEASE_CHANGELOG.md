@@ -37,6 +37,11 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.4` — 2026-12-07
+- **Extended `coldsea` (`Cold Sea`) `preview.ogg` (`1.02s` $\to$ `24.00s`)**:
+  - Regenerated [`coldsea/preview.ogg`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/coldsea/preview.ogg) (`24.000s`, `468,334 B`) via clean PCM WAV intermediate decode (eliminating source Vorbis non-monotonic DTS truncation at `1.02s`), covering `113,103 ms` $\to$ `137,103 ms` (`afade` in/out).
+  - Updated `audioPreview` (`113103`), `audioPreviewEnd` (`137103`), and bumped `date` (`1796651314`) for `coldsea` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist), synced live VPS + `SongFileCache`, and rebuilt **`arcelest_2.4.4_release.apk`**.
+
 ### `v2.4.3` — 2026-12-07
 - **`Chronophobia` Colored Jacket, `nisemono` BG Assignments, & Default Track Rule for `bg_inverse` Songs**:
   - **Colored `chronophobia` Jackets**: Replaced greyscale `old ver` jackets in [`chronophobia/`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/chronophobia) (`1080_base.jpg` `768×768`, `base.jpg` `512×512`, `1080_base_256.jpg` `384×384`, `base_256.jpg` `256×256`) using the full-color artwork from `yryryr.chronophobi4`.
