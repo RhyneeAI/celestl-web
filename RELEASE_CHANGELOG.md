@@ -37,6 +37,23 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.0` — 2026-12-07
+- **Batch 12 Import, Official Chart Mergers (`Factorder`, `MARENYX`), Pack Reactivations, & World Restrictions**:
+  - Imported/merged all 10 Batch 12 entries via [`ArcaeaServerFork/tools/execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py) (`551` total songs, `800` rated charts):
+    - `chronophobia` (`infalsus`): `[3]` BYD `11.9` (`11+`, `yryryr`) with `2000×2000` jacket from `old ver`, `side: 1`, `bg: "arcanaeden"`, `track: "arcana"`.
+    - `memoire` (`infalsus`): `2.aff` remapped to `[3]` BYD `11.4` (`11`, `Jotar069`), `side: 2`, `bg: "eden_light"`, `bg_inverse: "eden_conflict"`.
+    - `coldsea` (`infalsus`): `[0..3]` PST `5.5` / PRS `7.8` / FTR `9.8` (`9+`) / INS `10.8` (`10+`, `ratingClassAlias: 1`, `jacketOverride: true`), `side: 3`, `bg: "lephon"`, audio normalized `+3.60 dB`.
+    - `factorder` (`anima` — *Extant Anima* reactivated): merged official `[0, 1, 2, 4]` verbatim (`2.5 / 6.5 / 8.6 / 9.6` per Arcaea Wiki) + Batch 12 `[3]` BYD `10.5` (`audioOverride: true` for `-714ms` audio master), `side: 1`, `bg: "anima_conflict"`, `bg_inverse: "anima_light"`.
+    - `marenyx` (`nextstage` — *Arcaea Next Stage* reactivated): merged official `[0, 1, 2, 4]` verbatim (`4.5 / 7.8 / 9.5 / 10.8` per Arcaea Wiki) + Batch 12 `[3]` Inscribed `11` (`11.4`, `legacy11: true, ratingClassAlias: 1`), `side: 1`, `bg: "nextstage_conflict"`, `bg_inverse: "nextstage_light"`.
+    - `emma` (`taiko`): merged `[4]` ETR `10.9` (`10+`, `audioOverride: true`) into existing `emma`.
+    - `endtime` (`single`): merged `[0, 1, 2]` (`2.5 / 6.5 / 9.1`) alongside `Xitryne`'s `[3]` BYD `10.5` (moved old audio to `3.ogg`/`3_preview.ogg` with `audioOverride: true`), updated to `side: 0`, `bg: "bloom_light"`, and AI-generated Conflict inverse `bg_inverse: "bloom_conflict"` (`1920×1440` RGB JPEG).
+    - `evanescent_leaf` (`single`, distinct from existing `evanescent`): `[0, 1, 2, 4]` (`3.5 / 5.5 / 8.4 / 9.5`), Swin2SR x4 upscaled `384→1536` jacket, `side: 0`, `bg: "nisemono_light"`, and AI-generated Conflict inverse `bg_inverse: "nisemono_conflict"` (`1920×1440` RGB JPEG).
+    - `marenoia` (`single`): `[0, 1, 2]` (`4.0 / 6.0 / 9.0`), Swin2SR x4 upscaled `500→2000` jacket, `side: 4`, `bg: "malefisole"`, `track: "tempestissimo"`; updated existing `marenol` and `marenolfinal` in `songlist` to also use shared `bg: "malefisole"`.
+    - `aya` (`cytusii`): `[2]` FTR `10.9` (`10+`), `side: 0`, `bg: "aya"` (`1920×1440` RGB JPEG).
+  - Updated `ArcaeaServerFork/database/songs/packlist`, `ArcaeaServerFork/tests/context.py` (`OFFICIAL_CHART_DIFFS` for `factorder` & `marenyx` `[0, 1, 2, 4]`), `ArcaeaServerFork/tools/patch_arcaea.py` (`1080_select_anima*.png` & `1080_select_nextstage.png` banner retention), and [`chapter1_tokonagi.json`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/map/chapter1_tokonagi.json) (`chronophobia`, `memoire`, `coldsea` added to In Falsus restriction steps `6, 20, 34, 48, 64, 65, 66, 67, 68`).
+  - Audited cleanly via `celest-audit --fix` (`[PASSED]` Poin 1–8, `0` errors), synced `unlocks`, SQLite `arcaea_database.db`, and `SongFileCache`.
+  - Bumped release build to **`arcelest_2.4.0_release.apk`**.
+
 ### `v2.3.10` — 2026-12-07
 - **Chart Updates & Re-Download Sync (`stellarfragment`, `straysoularound`, `jouou`, `ificanstoponeheart`)**:
   - Updated `stellarfragment/2.aff`, `straysoularound/2.aff`, `jouou/3.aff`, and restored/updated `ificanstoponeheart/2.aff` (from `Yue.IfICanStopOneHeartFromBreaking`), then ran `celest-audit --fix` (all 4 songs `[PASSED]` Poin 1–8 cleanly, stripping non-native ArcCreate `SceneControl` calls in `jouou/3.aff` and normalizing syntax).
