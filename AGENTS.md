@@ -52,7 +52,7 @@ Every song folder in `ArcaeaServerFork/database/songs/<song_id>/` must contain:
   - `1080_base_256.jpg` (384×384)
 - Backgrounds & `side` Mapping:
   - `bg` is **MANDATORY** in [songlist](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist).
-  - `bg_inverse` is paired automatically for `_light` / `_conflict` sets.
+  - `bg_inverse` is paired automatically for `_light` / `_conflict` sets. **Do NOT override `"track"` on songs that declare `"bg_inverse"`** (leave `"track"` unset so Light/Conflict partner track behavior remains default; enforced by `test_02_song_assets.py`).
   - **`arccreate_*` Native Substitution**: Any non-custom background named `arccreate_*` (or generic template copy) that has an equivalent in the original vanilla APK (`assets/img/bg/`) MUST be replaced with the native vanilla BG name (e.g. `single_light`/`single_conflict` for `arccreate_base_*` — never `base_light`/`base_conflict` on fanmade songs; `chuni-worldvanquisher`, `chunithmnew_light`/`chunithmnew_conflict`, `lanota-light`/`lanota-conflict`, `nijuusei2_conflict`, etc.).
   - **`.arcproj` `side` Mapping**: Map `skin.side` directly as `light` → `0`, `conflict` → `1`, `colorless` → `2` (and `lephon` → `3` / `4`).
   - **Mandatory Prompt for Rating `>= 11.0` Without Custom BG/Side**: For any imported chart with `rating >= 11` (`constant >= 11.0`) that lacks a custom background or explicit custom `side`, ask the user first before assigning defaults.
@@ -169,7 +169,7 @@ celest-audit --bg
 
 # 6. Rebuild patched APK (Pre-build integrity hook will automatically run; bump version on songs/metadata/lib changes)
 cd /home/luhung/Documents/project/Celestl
-/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.2_release.apk
+/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.3_release.apk
 
 # 7. Connect ADB to Waydroid and install patched APK
 celest-apk-update
@@ -183,9 +183,9 @@ celest-server-stop
 
 ---
 
-## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.2`)
+## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.3`)
 
-- **Target Release**: **`arcelest_2.4.2_release.apk`** (Fixed `Patch 49b` `PackListLayer` `SIGSEGV` crash on the `anima` branch by reading `[x19, #8]` instead of clobbered `w20`, and lowered `destruction321` BYD `13.4 -> 13.0` & `supernova` BYD/Encore `13.3 -> 13.1` with live VPS DB recalculation, on top of `v2.4.1` Batch 12 Wave 2, `v2.4.0` Wave 1, `v2.3.10`, `v2.3.9` BG polish, `v2.3.8` fixes, `v2.3.7` Patch 51 leaderboard cap, `v2.3.6` ETR `4.ogg` `_audio_4`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.3_release.apk`** (Replaced `chronophobia` jackets with colored `chronophobi4` artwork, updated `ascensiontoheaven` `bg` to `nisemono_light` & `chaoticsacredgod` to `nisemono_conflict`/`nisemono_light`, and removed `"track"` overrides on all `26` songs with `"bg_inverse"`, on top of `v2.4.2` Packlist fix + Batch 12 constants, `v2.4.1`, `v2.4.0`, and Practice Mod M1–M4).
 - **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
 - **Milestone Status**:
   - **Phase 0 & Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP cascade & `MusicTimer::update` scaling).

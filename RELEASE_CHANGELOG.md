@@ -37,6 +37,18 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.3` — 2026-12-07
+- **`Chronophobia` Colored Jacket, `nisemono` BG Assignments, & Default Track Rule for `bg_inverse` Songs**:
+  - **Colored `chronophobia` Jackets**: Replaced greyscale `old ver` jackets in [`chronophobia/`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/chronophobia) (`1080_base.jpg` `768×768`, `base.jpg` `512×512`, `1080_base_256.jpg` `384×384`, `base_256.jpg` `256×256`) using the full-color artwork from `yryryr.chronophobi4`.
+  - **Shared `nisemono` BG Assignments**:
+    - Promoted `nisemono_light.jpg` and `nisemono_conflict.jpg` from `evanescent_leaf/` to shared [`ArcaeaServerFork/database/songs/`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs) root assets.
+    - Updated `ascensiontoheaven` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) from `bg: "lethaeus"` to **`bg: "nisemono_light"`** (no `bg_inverse`).
+    - Updated `chaoticsacredgod` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) from `single_conflict`/`single_light` to **`bg: "nisemono_conflict"`**, **`bg_inverse: "nisemono_light"`**.
+  - **Enforce Default Track on Songs with `bg_inverse`**:
+    - Stripped `"track"` overrides from all `26` [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) entries that declare `"bg_inverse"` (`lirile`, `snowmagic`, `cyberneticvampire`, `triplesix`, `inandesu`, `dangeroooous`, `futureeve`, `hananoshuuraku`, `symphonyop1chaos`, `jedagjedugepilepsy`, `superreactorx`, `millionpp`, `dextroy`, `ephemeralization`, `flay`, `khymexa`, `kai_`, `apocalypseray`, `bayonex`, `calamitytempest`, `vector`, `avenoir`, `heavenlywhispers`, `rei`, `hypermemories`, `unmeiron`) so Light/Conflict partner track switching uses native defaults cleanly.
+    - Added rule `3b` in [`test_02_song_assets.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tests/test_02_song_assets.py#L253-L265) to automatically audit and strip `"track"` overrides when `"bg_inverse"` is set.
+  - Rebuilt and released **`arcelest_2.4.3_release.apk`**, synced [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) and shared `nisemono` assets on live VPS.
+
 ### `v2.4.2` — 2026-12-07
 - **Packlist Crash Fix (`Patch 49b` `anima` Register Clobber) & Batch 12 Wave 2 Constant Adjustments**:
   - **Fixed `PackListLayer` `SIGSEGV` crash in `Patch 49b` (`_patch_alt_pack_banner`, `0x01C0A178` $\leftarrow$ `0x00F6FFEC`)**: Adding `"anima"` to `database/songs/packlist` routed `sub_f6fd1c(Pack*)` through its native `anima` branch (`0x00F6FFF4..0x00F700D0`), which overwrites `w20` with a `0`/`1` boolean before branching back to `0x00F6FFEC`, causing `entry_state` (`ldrb w10, [x20]`) to dereference `0x0` (`x30 = 0x00F700CC`). Updated `entry_state` in [`ArcaeaServerFork/tools/patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py#L2782-L2787) to guard `cbz x19, state_zero` and read `add x11, x19, #8` (`Pack->id`) safely. Verified Packlist (`PACKS 37`), `Main Story`, `Side Story`, `Collaboration`, and `Variety` (`Extant Anima` & `Arcaea Next Stage`) on Waydroid without crash.

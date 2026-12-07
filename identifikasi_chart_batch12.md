@@ -1,7 +1,7 @@
 # Identifikasi & Audit Teknis Chart Batch 12 (`/home/luhung/Documents/Chart/1batch12`)
 
 > **Status Dokumen:**
-> - **Wave 1 (`#1`–`#10`) — SUDAH DI-IMPORT (`arcelest_2.4.0_release.apk`, `v2.4.0`):** Seluruh 10 entri awal + merge official `Factorder`/`MARENYX` + BG invers (`bloom_conflict`, `nisemono_conflict`) + BG `malefisole` + restriksi `chapter1_tokonagi.json` telah dieksekusi via [`execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py).
+> - **Wave 1 (`#1`–`#10`) — SUDAH DI-IMPORT (`arcelest_2.4.0_release.apk`, `v2.4.0`; `chronophobia` jacket diganti ke versi berwarna di `v2.4.3`):** Seluruh 10 entri awal + merge official `Factorder`/`MARENYX` + BG invers (`bloom_conflict`, `nisemono_conflict`) + BG `malefisole` + restriksi `chapter1_tokonagi.json` telah dieksekusi via [`execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py).
 > - **Wave 2 (`#11`–`#15`) — SUDAH DI-IMPORT (`arcelest_2.4.1_release.apk`, `v2.4.1`; CC `destruction321` BYD & `supernova` BYD disesuaikan di `v2.4.2`):** Seluruh **`5` arsip baru** (`achromaticcity`, `he4ven`, `destruction321` BYD merge, `tsuimochi`, `supernova` `[0..3]` + pindah BYD lama `12.3` ke ETR `[4]`) telah dieksekusi via [`execute_import_batch12_wave2.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12_wave2.py), teraudit bersih (`celest-audit --fix` 0 error, `554` lagu, `808` rated charts), serta ter-sync ke SQLite DB & `SongFileCache`. (`v2.4.2`: CC `destruction321` BYD `13.4 -> 13.0`, `supernova` BYD `13.3 -> 13.1`).
 > **Total Isi Direktori Saat Ini:** **15 arsip utama** (`5` `.zip` Google Drive + `10` `.arcpkg` langsung $\to$ total **`16` `.arcpkg`** untuk **`15` judul lagu unik**).
 > **Ringkasan Temuan Utama (Wave 1 + Wave 2):**
@@ -190,8 +190,8 @@ Seluruh 15 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan 
 
 ## 6. Status Akhir Wave 1 (`v2.4.0`) & Usulan Pemetaan Wave 2 (Menunggu Konfirmasi User)
 
-### Wave 1 — Selesai Di-import (`v2.4.0` / `arcelest_2.4.0_release.apk`)
-- `chronophobia` (`infalsus`), `memoire` (`infalsus`), `coldsea` (`infalsus`), `factorder` (`anima`), `marenyx` (`nextstage`), `emma` (`taiko` merge `[4]`), `endtime` (`single` merge `[0,1,2]` + `bloom_light`/`bloom_conflict`), `evanescent_leaf` (`single`, `nisemono_light`/`nisemono_conflict`), `marenoia` (`single`, `side: 4`, `malefisole` + `marenol`/`marenolfinal`), `aya` (`cytusii`), plus restriksi `chapter1_tokonagi.json`.
+### Wave 1 — Selesai Di-import (`v2.4.0` / `arcelest_2.4.0_release.apk`, update `v2.4.3`)
+- `chronophobia` (`infalsus`, jacket berwarna `chronophobi4` di `v2.4.3`), `memoire` (`infalsus`), `coldsea` (`infalsus`), `factorder` (`anima`), `marenyx` (`nextstage`), `emma` (`taiko` merge `[4]`), `endtime` (`single` merge `[0,1,2]` + `bloom_light`/`bloom_conflict`), `evanescent_leaf` (`single`, `nisemono_light`/`nisemono_conflict`), `marenoia` (`single`, `side: 4`, `malefisole` + `marenol`/`marenolfinal`), `aya` (`cytusii`), plus restriksi `chapter1_tokonagi.json`.
 
 ### Wave 2 — Selesai Di-import (`v2.4.1` / `arcelest_2.4.1_release.apk`)
 
