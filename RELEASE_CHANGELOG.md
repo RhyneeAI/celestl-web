@@ -37,6 +37,29 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.13` — 2026-12-11
+- **Galaxy Collapse Track, 6K `enwidenlanes` Fix & World Map Step 75 Refinement**:
+  - Updated `galaxycollapse` `"track"` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) from `"tempestissimo"` to **`"pentiment"`**.
+  - Updated step `75` (`capture: 130` spike) of [`chapter1_galaxycollapse.json`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/map/chapter1_galaxycollapse.json) to restrict **`restrict_difficulty: 3`** (Beyond/Inscribed) to the **35 charts rated `11+` or higher** (`11+`, `12`, `12+`, `13`; including `deinosphainein` `12.0` & `immaculate` `12.1` Inscribed).
+  - Fixed [`galaxycollapse/3.aff`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/galaxycollapse/3.aff) pre-ending 6K transition (`356921,enwidenlanes,0.00,0` $\to$ `30.00,0`, `356967,enwidenlanes,2200.00,1` $\to$ `356962,enwidenlanes,100.00,1` after `356921`, and `408402,enwidenlanes,0.00,0` $\to$ `200.00,0`).
+  - Synced updated `3.aff`, `songlist` (`date` bumped for hot-reload), & `chapter1_galaxycollapse.json` to VPS (`celest-arcaea-server`) and rebuilt **`arcelest_2.4.13_release.apk`**.
+
+### `v2.4.12` — 2026-12-11
+- **Permanent Chapter 1 World Map (`Galaxy Collapse`)**:
+  - Created [`chapter1_galaxycollapse.json`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/map/chapter1_galaxycollapse.json) (`chapter: 1`, `available_from: -1`, `available_to: 2106124800000`, `coordinate: "-400,0"` to the left of `chapter1_tokonagi.json`, `step_count: 77`): `5`–`13` progress per step with a single `130`-step spike at `pos 75`, `+2` stamina (`plusstamina`) every `4` steps, random `speedlimit` (`25`–`60`) every `12` steps, Beyond-only (`restrict_difficulty: 3`) every `10` steps (restricting step `70` to the `80` Lv. `11+` Beyond charts), and reward tile `76` (`capture: 0`) unlocking `world_song` **`galaxycollapse`**.
+  - Updated `galaxycollapse` in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) to `world_unlock: true` (`set: "yue"`, `purchase: "yue"`), registered `('galaxycollapse', 'world_song', 1)` in local & VPS SQLite `item`, synced `SongFileCache`, and restarted `celest-arcaea-server`.
+- Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.12_release.apk`**.
+
+### `v2.4.11` — 2026-12-11
+- **Chart Constant Calibrations & Official Arcaea Wiki Parity**:
+  - Updated official Arcaea chart constants on **`grievouslady`** `[0..2]` to match Arcaea Wiki: PST `6.0` $\to$ **`6.5`** (`6`), PRS `9.0` $\to$ **`9.3`** (`9`), FTR `11.0` $\to$ **`11.1`** (`11`, preserving custom BYD `11.8` `11+` by SyNNerZy; verified all remaining 13 official Arcaea chart sets in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) match Wiki).
+  - Applied custom chart constant updates in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist), [`unlocks`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/unlocks), and SQLite `chart`: `entrancetothechaos` ETR `11.4` $\to$ **`11.5`** (`11`), `artemiguration` FTR `10.9` $\to$ **`10.8`** (`10+`), `lunatixxx` ETR `10.7` $\to$ **`10.8`** (`10+`), `adam` FTR `10.2` $\to$ **`10.3`** (`10`), `terabyteconnection` FTR `11.6` $\to$ **`11.5`** (`11`), `42flux` FTR `11.4` $\to$ **`11.3`** (`11`), and `desultorysignals` FTR `12.5` $\to$ **`12.4`** (`12`).
+  - Audited all `11.7` vs `11+` entries across `songlist`, SQLite `chart`, `web_nuxt`, and APK `assets/songs/songlist` (all 14 `11.7` charts correctly have `rating: 11, ratingPlus: false`; all 25 `11+` charts are `11.8`–`11.9`).
+- **Permanent Chapter 1 World Map (`Re:World`) & Mock `user_save` Sync**:
+  - Created [`chapter1_reworld.json`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/map/chapter1_reworld.json) (`chapter: 1`, `available_from: -1`, `available_to: 2106124800000`, `coordinate: "400,0"`, `step_count: 12`): unrestricted steps `0..9` with randomized progress (`10`–`100`) and full `+12` added stamina (`plusstamina`) across intermediate tiles `1..9`, final restricted barrier step `10` at exact **`100`** steps restricted to all 13 **`Dream`** (`ratingClass: 2`, `legacyftr: "dream"`) charts, and goal tile `11` (`capture: 0`) unlocking `world_song` **`reworld`** (updated in `songlist` to `world_unlock: true`, `purchase: ""`).
+  - Synchronized `user_save` (`scores_data`, `clearlamps_data`) on live VPS for mock accounts `Lunaris` (`2000002`, `59` scores), `edward021` (`2000003`, `58` scores), and `zeroichimonrke` (`2000004`, `58` scores), recalculated B50 PTTs via [`recalculate_ratings.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/recalculate_ratings.py), and restarted `celest-arcaea-server`.
+- Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.11_release.apk`**.
+
 ### `v2.4.10` — 2026-12-10
 - **Patch 54 (`Galaxy` Difficulty Alias `ratingClass: 3`, `ratingClassAlias: 2`) & Batch 12 Final Chart (`Galaxy Collapse`)**:
   - **Patch 54 (`patch_galaxy_difficulty` & `_generate_galaxy_assets` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:

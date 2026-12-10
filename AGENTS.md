@@ -169,7 +169,7 @@ celest-audit --bg
 
 # 6. Rebuild patched APK (Pre-build integrity hook will automatically run; bump version on songs/metadata/lib changes)
 cd /home/luhung/Documents/project/Celestl
-/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.10_release.apk
+/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.13_release.apk
 
 # 7. Connect ADB to Waydroid and install patched APK
 celest-apk-update
@@ -183,9 +183,9 @@ celest-server-stop
 
 ---
 
-## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.10`)
+## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.13`)
 
-- **Target Release**: **`arcelest_2.4.10_release.apk`** (Patch 54 custom **`"Galaxy"`** / `"[GLX]"` difficulty alias via `legacybyd: "galaxy"` / `ratingClassAlias: 2` on `0x01C0B280..0x01C0B408` with Dark Galaxy palette `#261146` / `#180B34` + 8 generated `_g`/`_glx` PNGs + Batch 12 final chart **`galaxycollapse`** `13.5` in pack `yue` with `side: 4`, `track: "tempestissimo"`, custom `touhou_boss` BG; on top of `v2.4.9` Patch 53 unlimited Stamina Refill UI + Fragment cooldown removal, `v2.4.8` `tsunagite`/`ificanstoponeheart` fixes, `v2.4.7` Cloud Sync RapidJSON fix at `0x01C0B100`, `v2.4.6` Patch 52 Customize full unlock & Partners `100`/`101`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.13_release.apk`** (Permanent Chapter 1 World Map `chapter1_galaxycollapse.json` left of `tokonagi` at `-400,0` with `77` steps `5–13` + `130` spike, `+2` stamina /4, random `speedlimit` /12, Beyond /10 & Lv.11+ BYD on `70+` unlocking `galaxycollapse` + `v2.4.11` constant/Wiki calibrations & `chapter1_reworld.json`, plus `v2.4.10` Patch 54 `"Galaxy"` / `"[GLX]"` difficulty alias, `v2.4.9` Patch 53 unlimited Stamina Refill UI + Fragment cooldown removal, `v2.4.8` `tsunagite`/`ificanstoponeheart` fixes, `v2.4.7` Cloud Sync RapidJSON fix at `0x01C0B100`, `v2.4.6` Patch 52 Customize full unlock & Partners `100`/`101`, and Practice Mod M1–M4).
 - **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
 - **Milestone Status**:
   - **Phase 0 & Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP cascade & `MusicTimer::update` scaling).

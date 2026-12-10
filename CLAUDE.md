@@ -1206,7 +1206,7 @@ lalu profile dengan 4 play sungguhan menampilkan best play Extradimensional **13
 
 ## Mandatory Pre-Build Chart & Asset Integrity Workflow
 
-Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.10_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
+Whenever importing charts, fixing bugs, or updating assets/libraries before rebuilding the patched client APK (`arcelest_<X.Y.Z>_release.apk`, currently `arcelest_2.4.13_release.apk`), follow these mandatory rules (full details also in [AGENTS.md](file:///home/luhung/Documents/project/Celestl/AGENTS.md), [RELEASE_CHANGELOG.md](file:///home/luhung/Documents/project/Celestl/RELEASE_CHANGELOG.md), and `dokumentasi_fix_chart.md`):
 
 0. **Mandatory App Release Version Bump Rule**:
    - **Every change to `songs/`** (charts `.aff`, audio `.ogg`/`.wav`, jackets, backgrounds), **metadata** (`songlist`, `unlocks`, `packlist`), **and especially `lib` / APK patching** (`libcocos2dcpp.so`, `patch_arcaea.py`, manifest/resources) **MUST bump the app release version (`arcelest_<MAJOR.MINOR.PATCH>_release.apk`)**.
@@ -1251,17 +1251,17 @@ Whenever importing charts, fixing bugs, or updating assets/libraries before rebu
 
    # Rebuild APK (always bump release version on songs/metadata/lib changes):
    cd /home/luhung/Documents/project/Celestl
-   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.10_release.apk
+   $VENV_PY ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.13_release.apk
 
    # Install without incremental error:
-   adb install -r --no-incremental arcelest_2.4.10_release.apk
+   adb install -r --no-incremental arcelest_2.4.13_release.apk
    ```
 
 ---
 
-## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.10`)
+## Active Roadmap & Progress — Practice Mod & World Anomaly Client (`v2.4.13`)
 
-- **Target Release**: **`arcelest_2.4.10_release.apk`** (Patch 54 custom **`"Galaxy"`** / `"[GLX]"` difficulty alias via `legacybyd: "galaxy"` / `ratingClassAlias: 2` on `0x01C0B280..0x01C0B408` with Dark Galaxy palette `#261146` / `#180B34` + 8 generated `_g`/`_glx` PNGs + Batch 12 final chart **`galaxycollapse`** `13.5` in pack `yue` with `side: 4`, `track: "tempestissimo"`, custom `touhou_boss` BG; on top of `v2.4.9` Patch 53 unlimited Stamina Refill UI + Fragment cooldown removal, `v2.4.8` `tsunagite`/`ificanstoponeheart` fixes, `v2.4.7` Cloud Sync RapidJSON fix at `0x01C0B100`, `v2.4.6` Patch 52 Customize full unlock, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.13_release.apk`** (Permanent Chapter 1 World Map `chapter1_galaxycollapse.json` left of `tokonagi` at `-400,0` with `77` steps `5–13` + `130` spike, `+2` stamina /4, random `speedlimit` /12, Beyond /10 & Lv.11+ BYD on `70+` unlocking `galaxycollapse` + `v2.4.11` constant/Wiki calibrations & `chapter1_reworld.json`, plus `v2.4.10` Patch 54 `"Galaxy"` / `"[GLX]"` difficulty alias, `v2.4.9` Patch 53 unlimited Stamina Refill UI + Fragment cooldown removal, `v2.4.8` `tsunagite`/`ificanstoponeheart` fixes, `v2.4.7` Cloud Sync RapidJSON fix at `0x01C0B100`, `v2.4.6` Patch 52 Customize full unlock, and Practice Mod M1–M4).
 - **Full Specs & Rundown**: [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) | [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md)
 - **Progress Snapshot**:
   - **Phase 0 & Milestone 1 (`M1`)**: `[x]` Done (`M1.1`–`M1.5`) — Shared `PracticeState`/`UIState` (`0x01BFE700..`), `libfmodProvider.so` bridge (`0x05C000`) + `mainBGMGroup` capture + DSP delay scaling, `FMOD_DSP_TYPE_PITCHSHIFT` cascade, and `MusicTimer` scaling.
