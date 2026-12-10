@@ -3,7 +3,8 @@
 > **Status Dokumen:**
 > - **Wave 1 (`#1`–`#10`) — SUDAH DI-IMPORT (`arcelest_2.4.0_release.apk`, `v2.4.0`; `chronophobia` jacket diganti ke versi berwarna di `v2.4.3`):** Seluruh 10 entri awal + merge official `Factorder`/`MARENYX` + BG invers (`bloom_conflict`, `nisemono_conflict`) + BG `malefisole` + restriksi `chapter1_tokonagi.json` telah dieksekusi via [`execute_import_batch12.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12.py).
 > - **Wave 2 (`#11`–`#15`) — SUDAH DI-IMPORT (`arcelest_2.4.1_release.apk`, `v2.4.1`; CC `destruction321` BYD & `supernova` BYD disesuaikan di `v2.4.2`):** Seluruh **`5` arsip baru** (`achromaticcity`, `he4ven`, `destruction321` BYD merge, `tsuimochi`, `supernova` `[0..3]` + pindah BYD lama `12.3` ke ETR `[4]`) telah dieksekusi via [`execute_import_batch12_wave2.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_batch12_wave2.py), teraudit bersih (`celest-audit --fix` 0 error, `554` lagu, `808` rated charts), serta ter-sync ke SQLite DB & `SongFileCache`. (`v2.4.2`: CC `destruction321` BYD `13.4 -> 13.0`, `supernova` BYD `13.3 -> 13.1`).
-> **Total Isi Direktori Saat Ini:** **15 arsip utama** (`5` `.zip` Google Drive + `10` `.arcpkg` langsung $\to$ total **`16` `.arcpkg`** untuk **`15` judul lagu unik**).
+> - **Wave 3 / Final (`#16` — `Galaxy Collapse`) — SUDAH DI-IMPORT (`arcelest_2.4.10_release.apk`, `v2.4.10`):** **`Galaxy Collapse`** (`galaxycollapse`, pack `yue`, `side: 4`, `track: "tempestissimo"`, `bg: "touhou_boss"` `1920×1440`, difficulty baru **`Galaxy` / `[GLX]`** `13` (`13.5`) via **`legacybyd: "galaxy"`** / `ratingClassAlias: 2` **Patch 54**) telah dieksekusi via [`execute_import_galaxycollapse.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_galaxycollapse.py) dan lolos penuh `celest-audit --fix` (`556` lagu di DB `chart`, `809` rated charts).
+> **Total Isi Direktori Saat Ini:** **16 entri Batch 12** (`Wave 1`: 10 lagu + `Wave 2`: 5 arsip + `Wave 3`: `Galaxy Collapse`).
 > **Ringkasan Temuan Utama (Wave 1 + Wave 2):**
 > - **Wave 2 (`5` arsip baru):**
 >   - **`2` kandidat MERGE ke lagu eksisting di server:**
@@ -23,9 +24,9 @@
 
 ---
 
-## 1. Inventaris Lengkap 15 Paket Arsip (`1batch12`)
+## 1. Inventaris Lengkap 16 Paket Arsip (`1batch12`)
 
-> *Catatan kolom `Side` & `Background`:* Kolom `Background` membedakan **`Vanilla`** (terverifikasi ada di `arcaea_7.1.0c.apk`), **`Custom`** (file BG non-vanilla di dalam arsip), dan **`Tidak ada`** (`None` di `.arcproj`). Baris `1a`–`10` sudah di-import (`v2.4.0`); baris **`11`–`15`** adalah tambahan terbaru (**Wave 2**, belum di-import).
+> *Catatan kolom `Side` & `Background`:* Kolom `Background` membedakan **`Vanilla`** (terverifikasi ada di `arcaea_7.1.0c.apk`), **`Custom`** (file BG non-vanilla di dalam arsip), dan **`Tidak ada`** (`None` di `.arcproj`). Baris `1a`–`15` sudah di-import (`v2.4.0`–`v2.4.2`); baris **`16`** (`Galaxy Collapse`) adalah penutup Batch 12 (**`v2.4.10`**).
 
 | # | Nama File Arsip (Path) | ID Arsip | Judul & Artist | Diff & Rating/CC | Side (`.arcproj`) | Background Arsip | Length | Charter / Illustrator | Origin (Verifikasi Web/Tag) | Status |
 |---:|---|---|---|---|---|---|---:|---|---|---|
@@ -35,6 +36,7 @@
 | 13 | `mope.destruction_321.arcpkg` | `destruction 3,2,1` | **DESTRUCTION 3,2,1** — `Normal1zer vs. Broken Nerdz` *(alias: `APOLLØ Destroyer [γ]...`)* | **BYD `13`** (`13.4`) + **`狂` `32.1`** + **`蔵` `32.1`** | `1 (Conflict)` (`track: tempestissimo`) | **Custom:** `destruction321.jpg` (`541×406` RGB JPG) | `2:39` (`159.11s`) | `M.O.P.E vs. pMEo.(Frowre)` *(Jacket: `rN`)* | ***Phigros*** (`destruction321` di server) | **BARU (Wave 2)** — **MERGE kandidat ke server `destruction321`** (`corr 0.8163 @ +4ms`); `2× angley` float (`× 10`), `167× SC` (`groupalpha`, typo `enwidenlane`, 5-arg `trackhide/show`), aset arsip low-res (`369×369`, `541×406`) |
 | 14 | `mope.tsuimochi.arcpkg` | `tsuimochi` | **終望** *(Shūbō)* — `Fl00t` *(alias: `壊滅的な。`)* | FTR `9` (`9.38` $\to$ `9.4`) | `1 (Conflict)` | **Custom:** `tsuimochi.png` (**`492×369` PNG RGBA**, `<480p`) | `2:20` (`140.08s`) | `pMEo.(Frowre)` *(Jacket: `-`)* | ***Indie / DanceRail3*** (`single`) | **BARU (Wave 2)**; audio **`-17.7 dB`** sangat pelan; BG `492×369` RGBA sangat kecil; jacket `1022×1026` non-square 4px; `2.aff` bersih (`offset: 320`, `4× zero_arc_pure`) |
 | 15 | `noitacretla.supernova.arcpkg` | `supernova` | **SUPERNOVA** — `Kyotsugyon` *(HTML `<color>` tags di `.arcproj`)* | `0.aff` **`7`** (`7.0`), `1.aff` **`9+`** (`9.75`), **`2.aff` `11+` (`11.75`)**, **`3.aff` Encore `13` (`13.35`)** | `1 (Conflict)` | **Custom:** `supernova_bigimagesize.png` (`2560×1920` RGBA, `4` salinan identik `SHA 04ae53f4`) | `3:33` (`213.04s`) | `NOITACRETLA` *(Jacket: `Lumbud84 & AriaL`)* | ***vivid/stasis*** (`supernova` di server) | **BARU (Wave 2)** — **MERGE kandidat ke server `supernova`** (`corr 0.9580 @ +4.9ms`); **`>= 11.0`**; `<color=#...>` rich-text wajib strip; `3.aff` ada `tg max=miss...`, `trackdisplay(302,0)` (`>255`), `9× groupalpha`; jacket `500×500` |
+| 16 | `Galaxy Collapse/galaxycollapse/` *(proyek folder + `YueTh.GalaxyCollapse.arcpkg`)* | `galaxycollapse` | **Galaxy Collapse** — `黒皇帝` | **Galaxy `13` (`13.5`)** *(slot `3` `legacybyd: "galaxy"`, arsip `?` / `69.69`)* | `4` *(Achromic / Lephon-4, `track: tempestissimo`)* | **Custom:** `Scenecontrol/touhou_boss.jpg` (`1280×960` PNG-in-JPG $\to$ `1920×1440` RGB JPG **`touhou_boss`**) | `6:50` (`410.13s`) | ``identitY Unconfirmed-\vunknown Error :  `e1311619` `` *(Jacket: `ポップル`)* | ***BMS / Touhou* (`YueTh` / `yue`)** | **SUDAH DI-IMPORT (`v2.4.10`, Final Batch 12)**; `9575` baris bersih (`1041` tap, `423` hold, `6856` arc, `1032` arctap, `6K` `enwidenlanes`), preview `329021–349021` (`20.0s`) |
 | 1b | `Chronophobia-...zip` :: `Chronophobia/old ver/yryryr.chronophobiaold.arcpkg` | `chronophobiaold` | **Chronophobia** — `xi vs かねこちはる` | BYD `?` (`11.8`) | `1 (Conflict)` (`track: arcana`) | **Custom:** `bg.jpg` (`1000×750` RGB JPG, identik `1a`) | `2:36` (`156.03s`) | `yr:yr:yr` *(Jacket: `-`)* | ***In Falsus*** | **Versi Lama** (`178` baris beda vs `1a`, `cro.ogg` identik SHA `d7826671d8fd`), **punya jacket `2000×2000`!** |
 | 2 | `Emma-...zip` :: `Emma/yryryr.emma.arcpkg` | `emma` | **Emma** — `BlackY feat. Risa Yuzuki` | ETR `10+` (`10.9`) | `1 (Conflict)` | **Custom:** `bgbgbg.jpg` (`1000×750` RGB JPG) | `2:07` (`126.77s`) | `yryryr` *(Jacket: `-`)* | ***Taiko no Tatsujin*** (`taiko`) | **MERGE ke server `emma`** (`4.aff`, **wajib `audioOverride: true`**); jacket **`454×453`** PNG RGBA; `24× zero_arc_at` |
 | 3 | `Factorder(BYD)-...zip` :: `Factorder(BYD)/yryryr.factorder.arcpkg` | `factorder` | **Factorder** — `瀬名 feat. 梨雛` | BYD `10` (`10.5`) | `1 (Conflict)` (`track: arcana`) | **Custom:** `_Oei...jpg` (`1000×750` RGB JPG) | `2:25` (`144.83s`) | `yryryr` *(Jacket: `KUREHA`)* | ***Arcaea*** (*4th Contest / Extant Anima*) | Jacket PNG RGB (`1254×1254`); BG `<1080p`; `6× tg_eq` (`name`), `48× zero_arc_at`; custom `colors` |
@@ -101,6 +103,8 @@
     - `2.aff` **`11.75`** $\to$ **`11.8`** (**`ratingPlus: true`** karena `>= .8` di Lv. `11`, `legacy11` opsional)
     - `3.aff` **`13.35`** $\to$ **`13.4`** (`rating: 13` atau disesuaikan jika di-cap; **rekomendasi masuk slot `4` ETR** jika BYD `3.aff` `Cycle Count:8266` dipertahankan!)
     - **Strip tag `<color=#...>`** dari `title`, `composer`, `charter`, `difficulty`, `alias` di `project.arcproj`.
+- **Wave 3 / Final (`Galaxy Collapse`):**
+  - **`galaxycollapse`**: Slot `3` memakai difficulty custom baru **`"Galaxy"` (`[GLX]`)** via **`"legacybyd": "galaxy"`** / **`"ratingClassAlias": 2`** (Patch 54 `v2.4.10`), constant **`13.5`** (`rating: 13`, `ratingPlus: false`), disertai dummy wajib `0/1/2.aff` dan entries `unlocks` `[0, 1, 2]` saja (dilarang `ratingClass: 3` di `unlocks`).
 
 ### B. Pelanggaran & Anomali `.aff` / `.lua` / `.sc.json` (`Check 3, 4, 6`)
 | Lagu & File | Anomali Terdeteksi | Penanganan Wajib Saat Import (`celest-audit --fix` + Normalisasi) |
@@ -120,6 +124,7 @@
 | **`mope.destruction_321` (`3.aff`, `狂.aff`, `蔵.aff`)** *(Wave 2)* | - **`2× tg_eq`**: `angley=-10.00`, `angley=10.00` (derajat float)<br>- **`167× SC`** per file: `groupalpha` non-native, **typo `enwidenlane`** (kurang `s`), serta `trackhide(100,0,1)` / `trackshow(100,0,1)` 5-argumen + `*.sc.json`<br>- `5× camera()`, `3× neg_bpm`, `~150× zero_arc_pure` | - Skalakan `angley` $\times 10 \to$ **`angley-100` & `angley100`** (`0.1°` native)<br>- Strip `groupalpha` & argumen ekstra `trackhide/show`, perbaiki `enwidenlane` $\to$ `enwidenlanes`, hapus `*.sc.json` |
 | **`mope.tsuimochi` (`2.aff`)** *(Wave 2)* | - `timing(0,78.00,9999.00);`, `timing(1,52.00,99999.00);`, `4× zero_arc_pure`, `AudioOffset:320` | - Sudah valid native; pertahankan beatline `9999.00`/`99999.00` |
 | **`noitacretla.supernova` (`0..3.aff`)** *(Wave 2)* | - **`3.aff`**: `timinggroup(max=miss,perfect=miss,good=miss,miss=max){` (**`tg_eq` + `tg_comma`** fatal di Arcaea!), **`scenecontrol(208921,trackdisplay,302,0)`** (`> 255`), `9× groupalpha`<br>- **`2.aff`**: `9× groupalpha`, `175× zero_arc_pure` | - Strip atribut non-native `max=miss...` $\to$ **`timinggroup(){`** (`tg_comma` hilang otomatis)<br>- Normalisasi `trackdisplay` `302` (clamp/review `0..255`), strip `groupalpha` di `2.aff` & `3.aff` |
+| **`Galaxy Collapse` (`galaxycollapse/3.aff`)** *(Wave 3)* | - **`117× SC non-native`**: `changeinfo`, `setdiff`, `intro`, `fxhit`, `chromaticaberration`, `lensdistortion`, `bg`, serta **typo `enwidenlane`** (`L7580` duplikat tepat sebelum `enwidenlanes`)<br>- **`1× tg_eq`**: `timinggroup(name="$zero.blink"){`<br>- Zero `0`-BPM, zero `>=10^8` BPM, zero `short_hold`, zero `zero_arc_at`, `max_t = 408634 ms` | - Strip seluruh `117×` SC non-native + typo `enwidenlane`<br>- Strip `name="$zero.blink"` $\to$ `timinggroup(){`<br>- Pertahankan `8× neg_bpm`, `807× camera()`, `1032× arctap`, serta `6K` `enwidenlanes` |
 
 ---
 
@@ -139,7 +144,7 @@ Standar server wajib 4 file JPEG RGB per lagu (`base.jpg` `512×512`, `base_256.
   - `Jotar069.memoire`: `image.png` (`1081×1079` **PNG RGBA**, selisih 2px non-square) $\to$ center crop `1079×1079` + konversi JPEG RGB.
   - `Factorder(BYD)`: `file_...png` (`1254×1254` **PNG RGB**) $\to$ konversi JPEG RGB.
 - **Downscale Standar (Sudah JPG RGB $\ge 700\text{px}$):**
-  - `Nbatam4.Cold_Sea`: `IMG_3275.jpg` (`543×543`, `75.3 KB`) & **`Jacket_coldsea.jpg` (`800×800`, `255.6 KB`, khusus INS)** — disarankan pakai `Jacket_coldsea.jpg` atau set `jacketOverride: true` pada slot `3`.
+  - `Nbatam4.Cold_Sea`: `IMG_3275.jpg` (`543×543`, `75.3 KB`) & **`Jacket_coldsea.jpg` (`800×800`, `255.6 KB`, khusus INS)** — *(diperbarui `v2.4.10`: disamakan memakai `Jacket_coldsea.jpg` sebagai `base*.jpg` untuk seluruh difficulty dan `3*.jpg` / `jacketOverride` dihapus).*
   - `Nbatam4.EndTime`: `a2868570542_1x1_700.jpg` (`700×700`, `62.6 KB`) $\to$ jika digabung ke server `endtime`, bisa tetap pakai jacket `endtime` eksisting di server.
   - `MARENYX(INS)`: `1080_base.jpg` (`768×768` RGB JPG) $\to$ generate downscale `512/384/256`.
   - `彩 (Aya)`: `3F.jpg` (`1000×1000` RGB JPG) $\to$ generate 4 ukuran standar.
@@ -161,6 +166,7 @@ Standar server wajib 4 file JPEG RGB per lagu (`base.jpg` `512×512`, `base_256.
 | **DESTRUCTION 3,2,1** (`mope.destruction_321`) | `13.4` BYD + `32.1` `狂`/`蔵` | `side: 1`, `track: tempestissimo`, `destruction321.jpg` (`541×406`) | **Wajib konfirmasi merge:** gabung ke `destruction321` (`phigros`, BG server `destruction321`), batas rating `3.aff` (`13.4` vs `12+`), & apakah `狂`/`蔵` dipakai di slot `4`? |
 | **SUPERNOVA** (`noitacretla.supernova`) | `2.aff` **`11.75` (`11+`)**, `3.aff` **`13.35`** (+ `0/1.aff` `7.0/9.75`) | `side: 1`, `supernova_bigimagesize.png` (`2560×1920`) | **Wajib konfirmasi merge:** isi `[0,1,2].aff` (`7.0 / 9.8 / 11.8`) pada `supernova` (`vstasis`), simpan `Encore 13.35` di **`4.aff` (ETR)** agar BYD `12.3` `Cycle Count:8266` tetap utuh (atau cap rating `13`), serta pertahankan BG `supernova` server? |
 | *(Wave 1 selesai)* `Chronophobia`, `MARENYX`, `Mémoire` | `11.9` / `11.4` / `11.4` | Selesai di-import di `v2.4.0` | Sudah terkonfirmasi & aktif di `arcelest_2.4.0_release.apk`. |
+| **Galaxy Collapse** (`galaxycollapse`) | **`13.5`** **Galaxy** (`rating: 13`, `legacybyd: "galaxy"`, `ratingClassAlias: 2`) | Arsip: `conflict`, `conflictvs`, `touhou_conflict` / custom `Scenecontrol/touhou_boss.jpg` (`1280×960` PNG-in-JPG) | **Terkonfirmasi (`v2.4.10`):** Pack **`yue`**, **`side: 4`**, **`track: "tempestissimo"`**, BG **`touhou_boss`** (`1920×1440` RGB JPG, tanpa `bg_inverse` karena `track` di-override), CC **`13.5`**. |
 
 ---
 
@@ -185,10 +191,11 @@ Seluruh 15 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan 
 | **Achromatic City** (`greycity`) *(Wave 2)* | `123.98s` | `-11.7 dB` | `previewEnd: 5000` *(kosong `previewStart`!)* | Disarankan boost ringan `+1..1.5 dB`; jendela `preview.ogg` otomatis **`95538–115538` (`20.0s`)** |
 | **HE4VEN ～天国へようこそ～** (`he4ven`) *(Wave 2)* | `121.49s` | `-11.4 dB` | `previewEnd: 5000` *(kosong `previewStart`!)* | Disarankan boost `+1.5..2 dB` (Lv. `11.0`); jendela `preview.ogg` otomatis **`30083–50083` (`20.0s`)** |
 | **SUPERNOVA** (`noitacretla`) *(Wave 2)* | `213.04s` | `-11.2 dB` *(Server `-10.3 dB`)* | `146510–182404` (**`35.9s`** `> 25s`) | **Pakai `base.ogg` server** (`-10.3 dB`, `+4.9 ms` lag, `corr=0.9580`) + potong preview ke `147191–167191` (`20.0s`) |
+| **Galaxy Collapse** (`galaxycollapse`) *(Wave 3)* | `410.13s` | `-9.6 dB` *(Peak `0.0 dB`)* | `329021–361056` (**`32.0s`** `> 25s`) | Tanpa boost (`peak = 0.0 dB`); potong **`preview.ogg` $\to$ `329021–349021` (`20.0s`)** dengan fade-in/out `1.5s` |
 
 ---
 
-## 6. Status Akhir Wave 1 (`v2.4.0`) & Usulan Pemetaan Wave 2 (Menunggu Konfirmasi User)
+## 6. Status Akhir Wave 1 (`v2.4.0`), Wave 2 (`v2.4.1`) & Final Wave 3 (`v2.4.10`)
 
 ### Wave 1 — Selesai Di-import (`v2.4.0` / `arcelest_2.4.0_release.apk`, update `v2.4.3`)
 - `chronophobia` (`infalsus`, jacket berwarna `chronophobi4` di `v2.4.3`), `memoire` (`infalsus`), `coldsea` (`infalsus`), `factorder` (`anima`), `marenyx` (`nextstage`), `emma` (`taiko` merge `[4]`), `endtime` (`single` merge `[0,1,2]` + `bloom_light`/`bloom_conflict`), `evanescent_leaf` (`single`, `nisemono_light`/`nisemono_conflict`), `marenoia` (`single`, `side: 4`, `malefisole` + `marenol`/`marenolfinal`), `aya` (`cytusii`), plus restriksi `chapter1_tokonagi.json`.
@@ -202,3 +209,9 @@ Seluruh 15 lagu di Batch 12 tidak menyertakan file `preview.ogg`, sehingga akan 
 | **`destruction321`** *(merge)* | **`phigros`** *(eksisting)* | Tambah **`3.aff` BYD `13` (`13.0`**, *revisi `13.4 -> 13.0` di `v2.4.2`*) di atas FTR `11.5` | `1` *(eksisting)* | **`destruction321`** *(eksisting server)* | Hanya `3.aff` BYD `13` (`13.0`), share `base.ogg` server (`AudioOffset +4ms`), `angley×10`, `enwidenlanes`. |
 | **`tsuimochi`** | **`single`** | **`2.aff` FTR `9` (`9.4`)** *(+ dummy `0/1`)* | `1` *(Conflict)* | **`bloom_conflict`** / **`bloom_light`** | Pakai BG **`bloom_conflict`** dari Wave 1 (+ invers `bloom_light`), audio boost `+6.50 dB`. |
 | **`supernova`** *(merge/reorder)* | **`vstasis`** *(eksisting)* | **`0.aff` `7.0` / `1.aff` `9.8` / `2.aff` `11.8` / `3.aff` Encore `13` (`13.1`**, *revisi `13.3 -> 13.1` di `v2.4.2`*) / **`4.aff` ETR `12` (`12.3`)** | `1` *(eksisting)* | **`supernova`** *(eksisting server)* | BYD lama `12.3` dipindah ke `4.aff` (ETR), `Encore 13.1` masuk `3.aff`, share `base.ogg` (`+5ms`), strip `<color>`. |
+
+### Wave 3 / Final — Selesai Di-import (`v2.4.10` / `arcelest_2.4.10_release.apk`)
+
+| Song ID | Pack (`set`) | Slot Diff & CC | `side` | BG / Track | Keputusan Terapan (`v2.4.10`) |
+|---|---|---|---|---|---|
+| **`galaxycollapse`** | **`yue`** | **`3.aff` Galaxy (`[GLX]`) `13` (`13.5`)** (`legacybyd: "galaxy"`, `ratingClassAlias: 2` + dummy `0/1/2`) | `4` *(Achromic / Lephon-4)* | Custom **`touhou_boss`** (`1920×1440` RGB JPG) + `track: "tempestissimo"` | Patch 54 dark cosmic galaxy (`#261146` / `#180B34` + 8 PNG `_g`/`_glx`), `jacket 473×473` crop $\to$ 4 JPEG RGB, `preview 329021–349021`, `unlocks` hanya `[0, 1, 2]`, serta masuk pool `chapter1_tokonagi.json` steps `62, 64, 65, 66, 67, 68`. |

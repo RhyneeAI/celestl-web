@@ -37,6 +37,17 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.10` — 2026-12-10
+- **Patch 54 (`Galaxy` Difficulty Alias `ratingClass: 3`, `ratingClassAlias: 2`) & Batch 12 Final Chart (`Galaxy Collapse`)**:
+  - **Patch 54 (`patch_galaxy_difficulty` & `_generate_galaxy_assets` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
+    - Added `"legacybyd": "galaxy"` $\to$ `"ratingClassAlias": 2` automatic `songlist` normalization alongside `"legacyftr": "dream"`.
+    - Installed `392B` RX cave (`0x01C0B280..0x01C0B408` in `PHDR[4]`) hooking 8 native `ratingClass == 3` UI routines: `Difficulty::getDisplayName` (`0x00807158` $\to$ `"Galaxy"`), `Difficulty::getShortTag` (`0x00DF27EC` $\to$ `"[GLX]"`), `Difficulty::getColor` (`0x0176A1B4` $\to$ Dark Galaxy `#261146`), `SongSelect` 4th-diff selector (`0x014220E0` $\to$ `'g'` path bypassing Inscribed `3-1`), `SongCell` card corner (`0x008F970C` $\to$ `song_cell_corner_g.png`), `IngameUIRight` level outline (`0x00F27A10` $\to$ `#180B34`), `IngameUIRight` cutoff ribbon chaining `Cave_Cutoff` (`0x0122BAE8` $\to$ `cutoff_dia_g.png`), and all 7 Results `max-recall-byd.png` builders (`0x00AC437C`, `0x012576FC`, `0x012CB76C`, `0x012DA808`, `0x013503D8`, `0x016F1788`, `0x01965900` $\to$ `max-recall-glx.png`).
+    - Generated and bundled 8 Dark Galaxy PNG textures (`assets/layouts/1080/songselect/difficulty_selector_g{,_selected,_locked,_locked_visible}.png`, `assets/img/songselect/1080/song_cell_corner_g.png`, `assets/img/cutoff_dia_g.png`, `assets/layouts/ingame/cutoff_dia_g.png`, `assets/layouts/1080/results/max-recall-glx.png`).
+  - **Batch 12 Final Import — `Galaxy Collapse` ([`execute_import_galaxycollapse.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/execute_import_galaxycollapse.py))**:
+    - Imported `galaxycollapse` (**黒皇帝**, `135-520` BPM, base `270`) into pack **`yue`** with **`side: 4`**, **`track: "tempestissimo"`**, **`bg: "touhou_boss"`** (`1920×1440` RGB JPEG upscaled from `Scenecontrol/touhou_boss.jpg`), and **`Galaxy` `[GLX]` rating `13` (`13.5`, `ratingPlus: false`)** using `"legacybyd": "galaxy"` / `"ratingClassAlias": 2`.
+    - Normalized `3.aff` (`9575` lines kept, stripping `117` non-native ArcCreate SceneControls, typo `enwidenlane`, and `name="$zero.blink"`), added `[0, 1, 2].aff` placeholders & `[0, 1, 2]` `unlocks` entries only (zero `ratingClass: 3`), generated 4 RGB JPEG jackets, trimmed `preview.ogg` (`329021–349021`, `20.0s`), added `galaxycollapse` to `chapter1_tokonagi.json` restriction tiles `62, 64, 65, 66, 67, 68` (60s non-exclusive tiles), unified **`coldsea`** jackets across all difficulties using the BYD/INS `Jacket_coldsea` art (removing the old FTR/PST/PRS `IMG_3275` base jackets & `"jacketOverride": true`), synced SQLite `chart` table (`556` songs), `SongFileCache`, and Batch 12 + binary docs.
+  - Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.10_release.apk`**.
+
 ### `v2.4.9` — 2026-12-08
 - **Unlimited Stamina Refill (`Patch 53` + Server Cooldown Removal), `bg_inverse` Updates & `viyellasmelancholy` Constant Bump**:
   - **Patch 53 (`patch_unlimited_stamina_refill` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
