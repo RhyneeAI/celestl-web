@@ -169,7 +169,7 @@ celest-audit --bg
 
 # 6. Rebuild patched APK (Pre-build integrity hook will automatically run; bump version on songs/metadata/lib changes)
 cd /home/luhung/Documents/project/Celestl
-/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.4_release.apk
+/home/luhung/.venvs/arcaea-server/bin/python ArcaeaServerFork/tools/patch_arcaea.py --output arcelest_2.4.9_release.apk
 
 # 7. Connect ADB to Waydroid and install patched APK
 celest-apk-update
@@ -183,9 +183,9 @@ celest-server-stop
 
 ---
 
-## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.4`)
+## 4. Active Development Progress — Practice Mod & World Anomaly Client (`v2.4.9`)
 
-- **Target Release**: **`arcelest_2.4.4_release.apk`** (Extended truncated `coldsea` `preview.ogg` from `1.02s` to a clean `24.00s` `[113103..137103]` clip via WAV decode with `songlist` `date` bump + live VPS sync, on top of `v2.4.3` `chronophobia` colored jacket / `nisemono` BGs / default `bg_inverse` tracks, `v2.4.2`, `v2.4.1`, `v2.4.0`, and Practice Mod M1–M4).
+- **Target Release**: **`arcelest_2.4.9_release.apk`** (Patch 53 unlimited Stamina Refill UI keeping `button_refill` visible at $\ge 12$ stamina on `0x017AC834` $\to$ `0x01C0B200` + overload dialog `0x01302684` + 23h Fragment cooldown removal on server; `deicide` `bg_inverse: "testify"`; `aragami` & `chounightofknights` `bg_inverse: "yugamu"`; `viyellasmelancholy` FTR constant `10.7 -> 10.8`; includes `v2.4.8` `tsunagite/4.aff` & `ificanstoponeheart/2.aff` fixes, `v2.4.7` Cloud Sync RapidJSON fix at `0x01C0B100`, `v2.4.6` Patch 52 Customize full unlock & Partners `100`/`101`, and Practice Mod M1–M4).
 - **Architecture & Work Rundown**: See [CLIENT_PRACTICE_MOD_DOCUMENTATION.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_DOCUMENTATION.md) and [CLIENT_PRACTICE_MOD_RUNDOWN.md](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/CLIENT_PRACTICE_MOD_RUNDOWN.md).
 - **Milestone Status**:
   - **Phase 0 & Milestone 1 (`M1` — Audio Speed, Pitch Lock, `MusicTimer` Sync)**: `[x]` Done (`M1.1`–`M1.5`) — Implemented in [`practice_mod.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/practice_mod.py) (`libfmodProvider` `0x05C000` bridge + `mainBGMGroup` capture + DSP delay scaling; `libcocos2dcpp` `0x01C00000` PitchShift DSP cascade & `MusicTimer::update` scaling).

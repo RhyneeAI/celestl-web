@@ -37,6 +37,54 @@ Before distributing or installing a new build:
 
 ## Release History
 
+### `v2.4.9` — 2026-12-08
+- **Unlimited Stamina Refill (`Patch 53` + Server Cooldown Removal), `bg_inverse` Updates & `viyellasmelancholy` Constant Bump**:
+  - **Patch 53 (`patch_unlimited_stamina_refill` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
+    - Keeps passive stamina regeneration cap at `12` (`MAX_STAMINA = 12`) so the countdown timer behaves normally below 12, while keeping the World Mode **`button_refill`** button visible & enabled even when `stamina >= max_stamina` (`0x017AC834` $\to$ RX cave `0x01C0B200`, `44B`; condensed `StaminaBarStyle == 1` still hides the button) and removing the disable check in the overload refill dialog (`0x01302684`).
+  - **Server Fragment Refill Cooldown Removal ([`constant.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/core/constant.py), [`purchase.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/server/purchase.py), [`user.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/core/user.py))**:
+    - Set `Constant.FRAGSTAM_RECOVER_TICK = 0` (removing the 23h cooldown on `/purchase/me/stamina/fragment`) and forced `next_fragstam_ts = 0` in both `/user/me` and `/purchase/me/stamina/fragment` responses when cooldown is disabled.
+  - **Songlist Metadata Updates ([`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist))**:
+    - Added `"bg_inverse": "testify"` to `deicide` and `"bg_inverse": "yugamu"` to `aragami` & `chounightofknights` (pairing with `"bg": "rei"`).
+    - Updated `30` non-custom `set: "single"` BYD songs (excluding `byd_light`/`byd_conflict`, `byd_2_*`, and `rei`/`yugamu`) to `byd_2_light` / `byd_2_conflict` (`side` `0`/`2`/`3` $\to$ `byd_2_light`, `side` `1`/`4` $\to$ `byd_2_conflict`) with default inverse track (`track` overrides removed on `superemulator` & `marenolfinal`).
+    - Raised `viyellasmelancholy` FTR (`ratingClass: 2`) constant `10.7` $\to$ `10.8`, and lowered `marenolfinal` (`MARENOL`) BYD (`ratingClass: 3`) constant `10.5` $\to$ `10.2` (`chart` table & PTT recalculated on local + VPS DB).
+  - Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.9_release.apk`**.
+
+### `v2.4.8` — 2026-12-08
+- **`tsunagite/4.aff` BPM ×2 & `ificanstoponeheart/2.aff` AffParser Crash Fix**:
+  - **`tsunagite/4.aff`**: Multiplied all `46` `timing()` BPM entries across root and all `3` timinggroups by `2.0` (`88.80 -> 177.60` base, `44.40 -> 88.80` slow gimmicks, `710.20 -> 1420.40` scroll spike), matching `songlist`'s `bpm_base: 177.6`.
+  - **`ificanstoponeheart/2.aff` Crash Fix**: Replaced dot-separated hitsound `bubble.wav` with native `bubble_wav` on lines `420`, `856`, and `916` (native `AffParser` split `.wav` at `.` as `FLOAT:0.000000` + `IDENTIFIER:wav`, throwing `expected RPAREN, got FLOAT:0.000000 instead` -> `SIGABRT`). Verified live gameplay load & completion in Waydroid without crash.
+  - **`test_03_aff_syntax.py`**: Added automated dot-hitsound detection & `--fix` repair (`<name>.wav` $\to$ `<name>_wav`) so `.wav` hitsounds cannot pass `celest-audit` silently.
+  - Synced both updated charts and bumped `songlist` timestamps (`1796733077`) to live VPS + `SongFileCache`, and bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.8_release.apk`**.
+
+### `v2.4.7` — 2026-12-08
+- **Cloud Sync RapidJSON Escape Table Fix (Patch 41-F2 Cave Relocation `0x004ECC70` $\to$ `0x01C0B100`)**:
+  - **Root Cause**: The `AnomalyUnlock` persistence cave (`persist_cave_va = 0x004ECC70`, `140B`) placed in `v2.3.8` overlapped zero bytes in `.rodata` belonging to RapidJSON `Writer<StringBuffer>::WriteString`'s 256-byte escape lookup table (`0x004ECC0F..0x004ECD0F`, referenced at `0x0102D9C4`), causing lowercase JSON keys/values (`a, b, d, e, h, i, l, m, r, s, t, u, v, w, x, y`) in `scores_data`, `clearlamps_data`, `clearedsongs_data`, `unlocklist_data`, and `story_data` to be emitted as `\` + raw byte (`\%9F`, `\q`, `\-`, `\x14`, etc.) and rejected with `108|-100` (`Hash value of cloud save data mismatches`).
+  - **Fix (`patch_asmodeus_persist_cave` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**: Relocated the persistence cave from `0x004ECC70` to **`0x01C0B100`** (`0x01C0B100..0x01C0B200` inside `PHDR[4]` RX) with an explicit `0x004ECC70..0x004ECD10 == bytes(0xA0)` guard, leaving RapidJSON's escape table intact while keeping Asmodeus anomaly unlock persistence functional.
+  - Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.7_release.apk`**.
+
+### `v2.4.6` — 2026-12-08
+- **Customize Full Unlock (`Patch 52`), Partners `100` & `101`, and `unwelcomeschoolmrmremix` Duration Outlier Fix**:
+  - **Patch 52 (`patch_customize_full_unlock` in [`patch_arcaea.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/patch_arcaea.py))**:
+    - Unlocked all **Title Screens** (`0x00E01574` $\to$ `mov w0, #1; ret`), enabling both display and selection across all title themes.
+    - Unlocked all **Customize Themes** `0..9` (`0x0146A27C`, keeping `w1 == 10` sentinel `0`) so previously hidden themes (`1`, `3`, `9`) appear unlocked and persist cleanly across launches (`0x00D80C68`).
+    - Unlocked all registered **Song BGMs** (`0x01040290`: replaced `bl SaveData::isUnlocked` `0x816b10` with `mov w0, #1` inside `0x0104006C`), preserving BGM registry validation across Main Menu and Customize.
+  - **Partners `100` & `101` (`Ilith (Hallows' Eve)` & `NENE & silky6`)**:
+    - Inserted missing official 7.1.0c partner definitions into `character` and populated `user_char_full` for all accounts on both local [`arcaea_database.db`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/arcaea_database.db) and live VPS DB (online SQLite `.backup()` created first):
+      - `100`: `Ilith (Hallows' Eve)` (`skill_ilith_halloween`, Challenge, Lv1 `39.5 / 67.0 / 39.5` $\to$ Lv20 `60.0 / 101.0 / 60.0`)
+      - `101`: `NENE & silky6` (`skill_stream_palette`, Balance, Lv1 `45.0 / 39.5 / 41.5` $\to$ Lv20 `72.0 / 63.0 / 66.0`)
+  - **`unwelcomeschoolmrmremix` Outlier Cleanup & Duration Outlier Tool**:
+    - Removed outlier `arc(312182,312183,...)` line at L2331 of [`unwelcomeschoolmrmremix/2.aff`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/unwelcomeschoolmrmremix/2.aff), bumped `date` (`1796728758`), synced live VPS + `SongFileCache`.
+    - Added [`normalize_duration_outliers.py`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/tools/normalize_duration_outliers.py), integrated into `test_05_arc_hold_normalization.py`, and documented in `CHART_FIX_DOCUMENTATION.md` Section `5.7`.
+  - Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.6_release.apk`**.
+
+### `v2.4.5` — 2026-12-08
+- **Pack Background Standardization for `virtualsingers` & `cytusii` (`13` Songs)**:
+  - Replaced generic/borrowed vanilla backgrounds on all `13` non-custom songs in [`songlist`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/songlist) with their native pack `bg` + `bg_inverse` pairs (and stripped `"track": "arcana"` on `monitoring` per `test_02_song_assets.py` rule `3b`):
+    - **`virtualsingers` (`10` songs → `virtualsingers_light` / `virtualsingers_conflict`)**: `phony` (`side=0`), `bokuranowars` (`0`), `dame` (`0`), `lagtrain` (`0`), `weleavetheworldtogether` (`0`), `tetorisu` (`0`), `gimme` (`0`); `monitoring` (`1`), `hiasobi` (`1`), `sixtrillionyears` (`1`).
+    - **`cytusii` (`3` songs → `cytus_light` / `cytus_conflict`)**: `lamentation` (`side=0`), `rebirth` (`0`); `instinct` (`1`).
+  - Preserved dedicated custom `.jpg` backgrounds (`loopingtheroom`, `daybreakfrontline`, `sigmachuni`, `lunarmare`, `aya`), CYTUS II boss BG (`hyouryuu` → `cytus_boss`), and songs already on pack BGs (`futureeve`, `shoushitsu`, `hydra`).
+  - Bumped `DEFAULT_OUTPUT_APK` to **`arcelest_2.4.5_release.apk`** and verified all 8 suites via `celest-audit --fix`.
+
 ### `v2.4.4` — 2026-12-07
 - **Extended `coldsea` (`Cold Sea`) `preview.ogg` (`1.02s` $\to$ `24.00s`)**:
   - Regenerated [`coldsea/preview.ogg`](file:///home/luhung/Documents/project/Celestl/ArcaeaServerFork/database/songs/coldsea/preview.ogg) (`24.000s`, `468,334 B`) via clean PCM WAV intermediate decode (eliminating source Vorbis non-monotonic DTS truncation at `1.02s`), covering `113,103 ms` $\to$ `137,103 ms` (`afade` in/out).
